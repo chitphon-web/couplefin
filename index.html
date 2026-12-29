@@ -117,9 +117,47 @@
             transform-origin: left center;
             animation: bookFlipNext 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        /* Mobile Splash Screen Overlay */
+        #mobileSplashOverlay {
+            transition: opacity 0.38s ease, visibility 0.38s ease, transform 0.38s ease;
+        }
+        #mobileSplashOverlay.splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+        @keyframes splashFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .splash-logo-float {
+            animation: splashFloat 1.8s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Splash Screen (แสดงเฉพาะหน้าจอมือถือตอนเปิดแอป) -->
+    <div id="mobileSplashOverlay" class="md:hidden fixed inset-0 z-50 bg-navy-900 text-white flex flex-col items-center justify-center px-6 select-none">
+        <div class="splash-logo-float w-20 h-20 rounded-3xl bg-gradient-to-br from-mint-500 to-emerald-700 flex items-center justify-center text-white shadow-2xl shadow-mint-500/30 mb-5">
+            <svg viewBox="0 0 48 48" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MAN&DOW Money Logo">
+                <path d="M4 39L16 25L24 32L35 17L44 39H4Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M10 38C15 31 20 29 25 25C30 21 35 16 40 11" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="19" cy="15" r="2.6" fill="#FFFFFF"/>
+                <path d="M16.5 25.5C16.5 22.8 18 21 19.5 21C21 21 22 22.3 22 24" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="26.5" cy="14" r="2.6" fill="#FFFFFF"/>
+                <path d="M24 24.5C24 22 25.3 20.5 26.8 20.5C28.3 20.5 29.5 22.2 29.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M21.5 22.5L24.5 22" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <path d="M38 10L41.5 10L41.5 13.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight">MAN&amp;DOW Money</h1>
+        <p class="text-xs text-slate-300 mt-1">คู่รักฝ่าฟันอุปสรรค • กำลังเตรียมสมุดบัญชี...</p>
+        <div class="mt-6 w-36 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full w-2/3 bg-mint-400 rounded-full animate-pulse"></div>
+        </div>
+    </div>
 
     <!-- Desktop Sidebar -->
     <aside class="hidden md:flex md:flex-col md:w-64 bg-navy-900 text-white min-h-screen sticky top-0 h-screen z-20">
@@ -143,23 +181,31 @@
             </div>
         </div>
 
-        <nav class="flex-1 p-4 space-y-2">
-            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
                 <i data-lucide="home" class="w-5 h-5"></i> หน้าแรกสรุปง่ายๆ
             </button>
-            <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
-                <i data-lucide="pie-chart" class="w-5 h-5"></i> สรุปภาพรวม
-            </button>
-            <button onclick="switchTab('debts')" data-tab="debts" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
-                <i data-lucide="trending-down" class="w-5 h-5"></i> หนี้ที่ต้องจ่าย
-            </button>
-            <button onclick="switchTab('cashflow')" data-tab="cashflow" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+            <button onclick="switchTab('cashflow')" data-tab="cashflow" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
                 <i data-lucide="notebook-pen" class="w-5 h-5"></i> จดรายรับ-จ่าย
             </button>
-            <button onclick="switchTab('goals')" data-tab="goals" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+            <button onclick="switchTab('man-work')" data-tab="man-work" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+                <i data-lucide="briefcase" class="w-5 h-5 shrink-0"></i>
+                <span>งานแมน</span>
+            </button>
+            <button onclick="switchTab('dow-work')" data-tab="dow-work" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+                <i data-lucide="video" class="w-5 h-5 shrink-0"></i>
+                <span>งานดาว</span>
+            </button>
+            <button onclick="switchTab('debts')" data-tab="debts" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+                <i data-lucide="trending-down" class="w-5 h-5"></i> หนี้ที่ต้องจ่าย
+            </button>
+            <button onclick="switchTab('goals')" data-tab="goals" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
                 <i data-lucide="piggy-bank" class="w-5 h-5"></i> กระปุกเก็บเงิน
             </button>
-            <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+            <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
+                <i data-lucide="pie-chart" class="w-5 h-5"></i> สรุปภาพรวม
+            </button>
+            <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:bg-slate-800 text-slate-300">
                 <i data-lucide="settings" class="w-5 h-5"></i> ตั้งค่า & เชื่อมมือถือ
             </button>
         </nav>
@@ -314,6 +360,34 @@
                     </div>
                 </div>
 
+                <!-- Work Income Quick Summary (Man & Dow) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-zinc-200 flex items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-semibold text-zinc-500 flex items-center gap-1.5">
+                                <i data-lucide="briefcase" class="w-4 h-4 text-mint-600"></i> รายได้งานแมน (เดือนนี้)
+                            </div>
+                            <div id="dashManWorkTotal" class="text-2xl font-bold text-zinc-900">฿0</div>
+                            <div id="dashManWorkSub" class="text-[11px] text-zinc-500">เงินเดือน ฿0 • ไรเดอร์ ฿0</div>
+                        </div>
+                        <button onclick="switchTab('man-work')" class="bg-zinc-100 hover:bg-zinc-200 text-zinc-900 px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0">
+                            เปิดงานแมน
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-zinc-200 flex items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-semibold text-zinc-500 flex items-center gap-1.5">
+                                <i data-lucide="video" class="w-4 h-4 text-rose-500"></i> รายได้งานดาว TikTok (เดือนนี้)
+                            </div>
+                            <div id="dashDowWorkTotal" class="text-2xl font-bold text-zinc-900">฿0</div>
+                            <div id="dashDowWorkSub" class="text-[11px] text-zinc-500">ยอดไลฟ์ ฿0 • ถอนแล้ว ฿0</div>
+                        </div>
+                        <button onclick="switchTab('dow-work')" class="bg-zinc-100 hover:bg-zinc-200 text-zinc-900 px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0">
+                            เปิดงานดาว
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Modern Recent Transactions Preview -->
                 <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-zinc-200 space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
@@ -336,6 +410,197 @@
                                 </tr>
                             </thead>
                             <tbody id="dashRecentTxBody" class="divide-y divide-zinc-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB MAN WORK ================= -->
+            <section id="tab-man-work" class="tab-content hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-900 text-mint-400 flex items-center justify-center shrink-0 shadow-sm">
+                            <!-- Logo: งานแมน (กระเป๋าทำงาน + เส้นทางไรเดอร์) -->
+                            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="งานแมน โลโก้">
+                                <rect x="8" y="16" width="32" height="22" rx="5" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2.4"/>
+                                <path d="M18 16V12.5C18 10.567 19.567 9 21.5 9H26.5C28.433 9 30 10.567 30 12.5V16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M8 25H40" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="25" r="3" fill="#FFFFFF"/>
+                                <path d="M13 42H35" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-zinc-900">งานแมน</h2>
+                            <p class="text-sm text-zinc-500">บันทึกรายรับ 2 ทาง: ทำงานประจำเงินเดือน และ วิ่งไรเดอร์งานเสริม</p>
+                        </div>
+                    </div>
+                    <input type="month" id="manWorkMonthFilter" onchange="renderManWork()" class="bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900">
+                </div>
+
+                <!-- Man KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-zinc-200">
+                        <div class="text-xs font-medium text-zinc-500">เงินเดือนประจำ (เดือนนี้)</div>
+                        <div id="manSalaryTotal" class="text-2xl font-bold text-zinc-900 mt-1">฿0</div>
+                        <div class="text-[11px] text-emerald-700 mt-1">รายรับหลัก</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-zinc-200">
+                        <div class="text-xs font-medium text-zinc-500">วิ่งไรเดอร์งานเสริม (เดือนนี้)</div>
+                        <div id="manRiderTotal" class="text-2xl font-bold text-mint-600 mt-1">฿0</div>
+                        <div class="text-[11px] text-zinc-500 mt-1">ค่ารอบ / ทิป / โบนัส</div>
+                    </div>
+                    <div class="bg-zinc-900 text-white rounded-2xl p-5 card-shadow">
+                        <div class="text-xs font-medium text-zinc-300">รวมรายได้แมน (เดือนนี้)</div>
+                        <div id="manGrandTotal" class="text-2xl font-bold text-mint-400 mt-1">฿0</div>
+                        <div id="manEntryCount" class="text-[11px] text-zinc-400 mt-1">0 รายการ</div>
+                    </div>
+                </div>
+
+                <!-- Add Man Income Form -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-zinc-200">
+                    <h3 class="font-bold text-zinc-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-mint-600"></i> บันทึกรายรับงานแมน
+                    </h3>
+                    <form id="manWorkForm" onsubmit="handleManWorkSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">ช่องทางรายได้</label>
+                            <select id="manStream" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                                <option value="salary">ทำงานประจำ (เงินเดือน)</option>
+                                <option value="rider">วิ่งไรเดอร์ (งานเสริม)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">จำนวนเงิน (บาท)</label>
+                            <input type="number" id="manAmount" min="1" step="any" required placeholder="0.00" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">วันที่</label>
+                            <input type="date" id="manDate" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">หมายเหตุ</label>
+                            <input type="text" id="manNote" placeholder="เช่น เงินเดือนรอบสิ้นเดือน / วิ่ง Grab 12 รอบ" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                        </div>
+                        <button type="submit" class="w-full bg-mint-600 hover:bg-mint-700 text-white py-2.5 rounded-xl text-sm font-semibold transition">
+                            บันทึกรายรับ
+                        </button>
+                        <label class="sm:col-span-2 lg:col-span-6 flex items-center gap-2 text-xs text-zinc-600 bg-zinc-50 border border-zinc-200/80 rounded-xl px-3 py-2 cursor-pointer">
+                            <input type="checkbox" id="manSyncCashflow" checked class="rounded border-zinc-400 text-mint-600 focus:ring-mint-500">
+                            <span>บันทึกลงใน <b>รายรับ-รายจ่าย</b> (ผู้บันทึก: ฉัน) อัตโนมัติด้วย</span>
+                        </label>
+                    </form>
+                </div>
+
+                <!-- Man Logs Table -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-zinc-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+                        <h3 class="font-bold text-zinc-900">ประวัติรายรับงานแมน</h3>
+                        <span class="text-xs text-zinc-400">เรียงจากล่าสุด</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[460px]">
+                            <thead>
+                                <tr class="border-b border-zinc-200 text-xs text-zinc-500">
+                                    <th class="py-2 px-2">วันที่</th>
+                                    <th class="py-2 px-2">ช่องทาง</th>
+                                    <th class="py-2 px-2">หมายเหตุ</th>
+                                    <th class="py-2 px-2 text-right">จำนวนเงิน</th>
+                                    <th class="py-2 px-2 text-center">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manWorkTableBody" class="divide-y divide-zinc-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB DOW WORK ================= -->
+            <section id="tab-dow-work" class="tab-content hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-900 text-rose-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="video" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-zinc-900">งานดาว (TikTok Live)</h2>
+                            <p class="text-sm text-zinc-500">บันทึกยอดไลฟ์สดรายวัน และการถอนเงินออกจาก TikTok รายวัน</p>
+                        </div>
+                    </div>
+                    <input type="month" id="dowWorkMonthFilter" onchange="renderDowWork()" class="bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900">
+                </div>
+
+                <!-- Dow KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-zinc-200">
+                        <div class="text-xs font-medium text-zinc-500">ยอดไลฟ์สดรวม (เดือนนี้)</div>
+                        <div id="dowLiveTotal" class="text-2xl font-bold text-zinc-900 mt-1">฿0</div>
+                        <div class="text-[11px] text-zinc-500 mt-1">ยอดที่ทำได้จากการไลฟ์</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-zinc-200">
+                        <div class="text-xs font-medium text-zinc-500">ถอนเงินออกจาก TikTok (เดือนนี้)</div>
+                        <div id="dowWithdrawTotal" class="text-2xl font-bold text-emerald-600 mt-1">฿0</div>
+                        <div class="text-[11px] text-emerald-700 mt-1">เงินเข้าบัญชีจริง</div>
+                    </div>
+                    <div class="bg-zinc-900 text-white rounded-2xl p-5 card-shadow">
+                        <div class="text-xs font-medium text-zinc-300">ยอดคงค้างรอถอนใน TikTok</div>
+                        <div id="dowPendingTotal" class="text-2xl font-bold text-amber-400 mt-1">฿0</div>
+                        <div class="text-[11px] text-zinc-400 mt-1">ยอดไลฟ์สะสม - ถอนแล้ว</div>
+                    </div>
+                </div>
+
+                <!-- Add Dow Form -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-zinc-200">
+                    <h3 class="font-bold text-zinc-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="radio" class="w-5 h-5 text-rose-500"></i> บันทึกงานดาวรายวัน
+                    </h3>
+                    <form id="dowWorkForm" onsubmit="handleDowWorkSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">ประเภทรายการ</label>
+                            <select id="dowEntryType" onchange="toggleDowCashflowHint()" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                                <option value="live">ยอดไลฟ์สด (TikTok)</option>
+                                <option value="withdraw">ถอนเงินออกจาก TikTok</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">จำนวนเงิน (บาท)</label>
+                            <input type="number" id="dowAmount" min="1" step="any" required placeholder="0.00" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">วันที่</label>
+                            <input type="date" id="dowDate" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label class="block text-xs font-medium text-zinc-600 mb-1">หมายเหตุ</label>
+                            <input type="text" id="dowNote" placeholder="เช่น ไลฟ์รอบค่ำ 2 ชม. / ถอนเข้า KBANK" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                        </div>
+                        <button type="submit" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white py-2.5 rounded-xl text-sm font-semibold transition">
+                            บันทึก
+                        </button>
+                        <label class="sm:col-span-2 lg:col-span-6 flex items-center gap-2 text-xs text-zinc-600 bg-zinc-50 border border-zinc-200/80 rounded-xl px-3 py-2 cursor-pointer">
+                            <input type="checkbox" id="dowSyncCashflow" checked class="rounded border-zinc-400 text-mint-600 focus:ring-mint-500">
+                            <span id="dowSyncCashflowLabel">บันทึกลงใน <b>รายรับ-รายจ่าย</b> (ผู้บันทึก: แฟน) อัตโนมัติเมื่อเป็นรายการถอนเงิน</span>
+                        </label>
+                    </form>
+                </div>
+
+                <!-- Dow Logs Table -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-zinc-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+                        <h3 class="font-bold text-zinc-900">ประวัติยอดไลฟ์ & การถอนเงิน TikTok</h3>
+                        <span class="text-xs text-zinc-400">เรียงจากล่าสุด</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[460px]">
+                            <thead>
+                                <tr class="border-b border-zinc-200 text-xs text-zinc-500">
+                                    <th class="py-2 px-2">วันที่</th>
+                                    <th class="py-2 px-2">ประเภท</th>
+                                    <th class="py-2 px-2">หมายเหตุ</th>
+                                    <th class="py-2 px-2 text-right">จำนวนเงิน</th>
+                                    <th class="py-2 px-2 text-center">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dowWorkTableBody" class="divide-y divide-zinc-100 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
@@ -569,6 +834,24 @@
                             </div>
                         </div>
 
+                        <!-- Daily Food Budget Tracker inside the Book Page -->
+                        <div id="dailyFoodBudgetBox" class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-1.5 font-semibold text-zinc-900">
+                                    <i data-lucide="utensils" class="w-3.5 h-3.5 text-amber-600"></i>
+                                    <span>วงเงินกินวันนี้</span>
+                                    <span id="foodBudgetStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-amber-200 text-amber-800">ยังไม่ตั้งงบ</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="foodBudgetSummaryText" class="font-medium text-zinc-700">฿0 / ไม่จำกัด</span>
+                                    <button type="button" onclick="openDailyFoodBudgetPrompt()" class="text-[11px] font-semibold text-amber-800 hover:underline">ตั้งวงเงิน</button>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 bg-white/90 rounded-full overflow-hidden border border-amber-200/60">
+                                <div id="foodBudgetBar" class="h-full bg-mint-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
                         <!-- Vertical Book Table for Selected Day -->
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse min-w-0 sm:min-w-[500px]">
@@ -680,8 +963,12 @@
                                 <label class="block text-xs font-medium text-slate-600 mb-1">ชื่อเรียกแทน "แฟน"</label>
                                 <input type="text" id="settingPartnerName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
                             </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">วงเงินกินต่อวัน (บาท)</label>
+                                <input type="number" id="settingDailyFoodBudget" min="0" step="10" placeholder="เช่น 300 (0 = ไม่จำกัด)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                            </div>
                             <button onclick="saveNames()" class="w-full bg-navy-900 hover:bg-navy-800 text-white py-2.5 rounded-xl text-sm font-medium transition">
-                                บันทึกชื่อเรียก
+                                บันทึกชื่อเรียก & วงเงินกิน
                             </button>
                         </div>
                     </div>
@@ -725,7 +1012,7 @@
                                 <span class="px-1.5 py-0.5 rounded bg-zinc-900 text-white text-[10px] font-mono">DEV</span>
                                 รายละเอียดผู้พัฒนา
                             </span>
-                            <span class="px-2 py-0.5 rounded-full bg-mint-50 text-mint-700 border border-mint-200 font-mono text-[10px] font-semibold">v1.4.0</span>
+                            <span class="px-2 py-0.5 rounded-full bg-mint-50 text-mint-700 border border-mint-200 font-mono text-[10px] font-semibold">v1.6.0</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                             <span>กำกับการทำโดย <strong class="text-zinc-900 font-semibold">Man Chitphon</strong></span>
@@ -735,6 +1022,9 @@
                     </div>
                     <p class="text-[11px] text-slate-500 border-t border-slate-100 pt-2 leading-relaxed">
                         <strong class="text-zinc-700 font-medium">สร้างมาเพื่อ:</strong> ให้คู่รักใช้จดรายรับ-รายจ่าย วางแผนปลดหนี้รายวัน ตั้งงบประมาณ เก็บกระปุกเป้าหมาย และซิงก์ข้อมูลแบบเรียลไทม์ด้วยกันเพื่อสร้างวินัยทางการเงินระยะยาว
+                    </p>
+                    <p class="text-[10px] text-zinc-400">
+                        Release v1.6.0: ตรวจเช็กบัคครบถ้วน + เพิ่มความปลอดภัยการนำเข้า/คำนวณข้อมูล + พร้อมอัปเดตใช้งานจริง
                     </p>
                 </div>
 
@@ -784,30 +1074,38 @@
     </main>
 
     <!-- Mobile Bottom Navigation -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 flex justify-around pt-2 safe-bottom-nav px-1 z-30 shadow-lg">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400">
-            <i data-lucide="home" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">หน้าแรก</span>
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 flex justify-around pt-2 safe-bottom-nav px-0.5 z-30 shadow-lg overflow-x-auto">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium">หน้าแรก</span>
         </button>
-        <button onclick="switchTab('overview')" data-tab="overview" class="mobile-nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400">
-            <i data-lucide="pie-chart" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">ภาพรวม</span>
+        <button onclick="switchTab('cashflow')" data-tab="cashflow" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium">จดบัญชี</span>
         </button>
-        <button onclick="switchTab('debts')" data-tab="debts" class="mobile-nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400">
-            <i data-lucide="trending-down" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">หนี้</span>
+        <button onclick="switchTab('man-work')" data-tab="man-work" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+            <span class="text-[9px] font-medium">งานแมน</span>
         </button>
-        <button onclick="switchTab('cashflow')" data-tab="cashflow" class="mobile-nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400">
-            <i data-lucide="notebook-pen" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">จดบัญชี</span>
+        <button onclick="switchTab('dow-work')" data-tab="dow-work" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="video" class="w-4 h-4 shrink-0"></i>
+            <span class="text-[9px] font-medium">งานดาว</span>
         </button>
-        <button onclick="switchTab('goals')" data-tab="goals" class="mobile-nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400">
-            <i data-lucide="piggy-bank" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">กระปุก</span>
+        <button onclick="switchTab('debts')" data-tab="debts" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="trending-down" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium">หนี้</span>
         </button>
-        <button onclick="switchTab('settings')" data-tab="settings" class="mobile-nav-btn flex flex-col items-center gap-1 p-1.5 text-slate-400">
-            <i data-lucide="settings" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">ตั้งค่า</span>
+        <button onclick="switchTab('goals')" data-tab="goals" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium">กระปุก</span>
+        </button>
+        <button onclick="switchTab('overview')" data-tab="overview" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="pie-chart" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium">ภาพรวม</span>
+        </button>
+        <button onclick="switchTab('settings')" data-tab="settings" class="mobile-nav-btn flex flex-col items-center gap-1 p-1 text-slate-400 shrink-0">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium">ตั้งค่า</span>
         </button>
     </nav>
 
@@ -922,8 +1220,24 @@
                     <label class="block text-xs font-medium text-slate-600 mb-1">ผู้จ่ายเงิน</label>
                     <select id="payDebtOwner" class="owner-select w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none"></select>
                 </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">วันที่จ่าย</label>
+                        <input type="date" id="payDebtDate" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">หมายเหตุ</label>
+                        <input type="text" id="payDebtNote" placeholder="เช่น งวดที่ 3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                </div>
+                <label class="flex items-start gap-2.5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3 cursor-pointer">
+                    <input type="checkbox" id="payDebtRecordCashflow" checked class="mt-0.5 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500">
+                    <span class="text-xs text-emerald-950 leading-relaxed">
+                        <b>บันทึกลงในรายรับ-รายจ่ายด้วย</b> (หมวด "จ่ายหนี้" อัตโนมัติ)
+                    </span>
+                </label>
                 <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white py-2.5 rounded-xl font-medium text-sm transition">
-                    ยืนยันการจ่าย (หักหนี้ + ลงรายจ่าย)
+                    ยืนยันการจ่าย
                 </button>
             </form>
         </div>
@@ -1013,6 +1327,40 @@
         let currentRoomCode = null;
         let unsubscribeRoom = null;
         let isApplyingRemoteUpdate = false;
+        let appData = null;
+        let expenseChartInstance = null;
+        let debtChartInstance = null;
+        let confirmCallback = null;
+
+        function getEmptyData() {
+            return {
+                isSample: false,
+                settings: {
+                    myName: 'ฉัน',
+                    partnerName: 'แฟน',
+                    strategy: 'snowball',
+                    extraDebtBudget: 0,
+                    dailyFoodBudget: 300
+                },
+                budgets: {},
+                debts: [],
+                transactions: [],
+                goals: [],
+                manWorkLogs: [],
+                dowWorkLogs: []
+            };
+        }
+
+        appData = getEmptyData();
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
 
         try {
             app = initializeApp(firebaseConfig);
@@ -1056,19 +1404,16 @@
         function startQuoteRotation() {
             rotateQuote(false);
             if (quoteTimerId) clearInterval(quoteTimerId);
-            // สุ่มโชว์ทุกๆ 3 นาที (180,000 ms)
             quoteTimerId = setInterval(() => rotateQuote(true), 3 * 60 * 1000);
         }
 
-        function getEmptyData() {
-            return {
-                isSample: false,
-                settings: { myName: 'ฉัน', partnerName: 'แฟน', strategy: 'snowball', extraDebtBudget: 0 },
-                budgets: { 'อาหาร': 6000, 'เดินทาง': 2500, 'บันเทิง': 1500 },
-                debts: [],
-                transactions: [],
-                goals: []
-            };
+        function dismissMobileSplash() {
+            const splash = document.getElementById('mobileSplashOverlay');
+            if (!splash || splash.dataset.dismissed === '1') return;
+            splash.dataset.dismissed = '1';
+            setTimeout(() => {
+                splash.classList.add('splash-hidden');
+            }, 650);
         }
 
         function getTodayStr() {
@@ -1095,6 +1440,7 @@
             const d5 = `${month}-05`;
             const d10 = `${month}-10`;
             const d12 = `${month}-12`;
+            const d13 = `${month}-13`;
             const d14 = `${month}-14`;
             const d15 = `${month}-15`;
             const d16 = `${month}-16`;
@@ -1102,7 +1448,7 @@
 
             return {
                 isSample: true,
-                settings: { myName: 'ฉัน', partnerName: 'แฟน', strategy: 'snowball', extraDebtBudget: 0 },
+                settings: { myName: 'ฉัน', partnerName: 'แฟน', strategy: 'snowball', extraDebtBudget: 0, dailyFoodBudget: 350 },
                 budgets: { 'อาหาร': 12000, 'เดินทาง': 3500, 'บันเทิง': 3000, 'ของใช้จำเป็น': 2500 },
                 debts: [
                     { id: 'd_1', name: 'ผ่อนรถ', owner: 'shared', dueDay: 5, original: 240000, remaining: 145000, interest: 2.5, minPay: 8500 },
@@ -1124,20 +1470,56 @@
                 goals: [
                     { id: 'g_1', name: 'เงินสำรองฉุกเฉิน 6 เดือน', target: 150000, current: 55000 },
                     { id: 'g_2', name: 'ทริปเที่ยวญี่ปุ่นด้วยกัน', target: 90000, current: 24000 }
+                ],
+                manWorkLogs: [
+                    { id: 'mw_1', stream: 'salary', amount: 25000, date: d1, note: 'เงินเดือนประจำ' },
+                    { id: 'mw_2', stream: 'rider', amount: 850, date: d14, note: 'วิ่งไรเดอร์รอบเย็น' }
+                ],
+                dowWorkLogs: [
+                    { id: 'dw_1', entryType: 'live', amount: 4200, date: d12, note: 'ไลฟ์สด TikTok รอบค่ำ' },
+                    { id: 'dw_2', entryType: 'withdraw', amount: 3000, date: d13, note: 'ถอนออกจาก TikTok เข้าบัญชี' }
                 ]
             };
         }
 
-        let expenseChartInstance = null;
-        let debtChartInstance = null;
-        let confirmCallback = null;
-        let appData = getSampleData();
+        function ensureDataShape() {
+            if (!appData || typeof appData !== 'object') appData = getEmptyData();
+            if (!appData.settings || typeof appData.settings !== 'object') {
+                appData.settings = { myName: 'ฉัน', partnerName: 'แฟน', strategy: 'snowball', extraDebtBudget: 0, dailyFoodBudget: 300 };
+            }
+            if (!appData.budgets || typeof appData.budgets !== 'object') appData.budgets = {};
+            if (!Array.isArray(appData.debts)) appData.debts = [];
+            if (!Array.isArray(appData.transactions)) appData.transactions = [];
+            if (!Array.isArray(appData.goals)) appData.goals = [];
+            if (!Array.isArray(appData.manWorkLogs)) appData.manWorkLogs = [];
+            if (!Array.isArray(appData.dowWorkLogs)) appData.dowWorkLogs = [];
+        }
 
-        function generateRoomCode() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
-            return code;
+        function isAllowedCashflowIncomeTx(tx) {
+            if (!tx || tx.type !== 'income') return false;
+            const note = String(tx.note || '');
+            if (note.includes('งานดาว (ยอดไลฟ์สด')) return false;
+            return true;
+        }
+
+        function computeCashflowIncomeForMonth(selectedMonth, monthTxs) {
+            const allowedTxs = (monthTxs || []).filter(isAllowedCashflowIncomeTx);
+            let incMe = 0, incPartner = 0, incShared = 0;
+
+            allowedTxs.forEach(t => {
+                const amt = Math.max(0, Number(t.amount) || 0);
+                if (t.owner === 'me') incMe += amt;
+                else if (t.owner === 'partner') incPartner += amt;
+                else incShared += amt;
+            });
+
+            return {
+                incMe,
+                incPartner,
+                incShared,
+                totalInc: incMe + incPartner + incShared,
+                allowedTxs
+            };
         }
 
         function setSyncStatus(state, text) {
@@ -1185,7 +1567,6 @@
                 const uidEl = document.getElementById('currentUserIdDisplay');
                 if (uidEl) uidEl.innerText = currentUser.uid;
 
-                // Determine room code from URL ?room=XXXXXX or generate new
                 const urlParams = new URLSearchParams(window.location.search);
                 const paramRoom = urlParams.get(ROOM_PARAM_KEY);
                 const initialRoom = (paramRoom && paramRoom.trim().length >= 4)
@@ -1211,7 +1592,6 @@
             }
 
             currentRoomCode = cleanCode;
-            // Update URL without reloading
             try {
                 const newUrl = new URL(window.location.href);
                 newUrl.searchParams.set(ROOM_PARAM_KEY, cleanCode);
@@ -1229,6 +1609,7 @@
                         isApplyingRemoteUpdate = true;
                         try {
                             appData = JSON.parse(remoteData.payload);
+                            ensureDataShape();
                         } catch (e) {
                             console.error('Parse remote payload error:', e);
                         }
@@ -1237,7 +1618,6 @@
                     }
                     setSyncStatus('online', 'ออนไลน์ • ซิงก์เรียลไทม์');
                 } else {
-                    // First time room is created -> initialize with sample data
                     appData = getSampleData();
                     setDoc(roomRef, {
                         payload: JSON.stringify(appData),
@@ -1259,6 +1639,7 @@
 
         function saveData() {
             if (isApplyingRemoteUpdate) return;
+            ensureDataShape();
             appData.isSample = false;
             if (!currentRoomCode || !db) return;
             setSyncStatus('syncing', 'กำลังบันทึก...');
@@ -1364,7 +1745,14 @@
                 btn.classList.toggle('text-slate-400', !active);
             });
             if (tabName === 'dashboard' || tabName === 'overview') renderDashboard();
-            if (tabName === 'cashflow') renderCashflow();
+            if (tabName === 'man-work') renderManWork();
+            if (tabName === 'dow-work') renderDowWork();
+            if (tabName === 'cashflow') {
+                activeTxBookDate = getTodayStr();
+                const picker = document.getElementById('txBookDatePicker');
+                if (picker) picker.value = activeTxBookDate;
+                renderCashflow();
+            }
             if (tabName === 'debts') {
                 renderDebts();
                 renderDailyPlan();
@@ -1448,6 +1836,10 @@
             document.querySelectorAll('.tx-date-input').forEach(inp => {
                 if (!inp.value) inp.value = today;
             });
+            const manDate = document.getElementById('manDate');
+            if (manDate && !manDate.value) manDate.value = today;
+            const dowDate = document.getElementById('dowDate');
+            if (dowDate && !dowDate.value) dowDate.value = today;
         }
 
         function updateCategoryOptions(typeSelect) {
@@ -1462,6 +1854,7 @@
         }
 
         function renderAll() {
+            ensureDataShape();
             syncSelectOptions();
 
             const banner = document.getElementById('sampleBanner');
@@ -1471,10 +1864,17 @@
 
             const myInp = document.getElementById('settingMyName');
             const partnerInp = document.getElementById('settingPartnerName');
+            const foodBudgetInp = document.getElementById('settingDailyFoodBudget');
             if (myInp && document.activeElement !== myInp) myInp.value = appData.settings.myName || 'ฉัน';
             if (partnerInp && document.activeElement !== partnerInp) partnerInp.value = appData.settings.partnerName || 'แฟน';
+            if (foodBudgetInp && document.activeElement !== foodBudgetInp) {
+                const val = Number(appData.settings && appData.settings.dailyFoodBudget);
+                foodBudgetInp.value = val > 0 ? val : '';
+            }
 
             renderDashboard();
+            renderManWork();
+            renderDowWork();
             renderDebts();
             renderDailyPlan();
             renderCashflow();
@@ -1482,29 +1882,254 @@
             safeCreateIcons();
         }
 
+        // ================= MAN WORK & DOW WORK =================
+        function handleManWorkSubmit(e) {
+            e.preventDefault();
+            const stream = document.getElementById('manStream').value;
+            const amount = Number(document.getElementById('manAmount').value);
+            const date = document.getElementById('manDate').value || getTodayStr();
+            const note = document.getElementById('manNote').value.trim();
+            const syncCashflow = document.getElementById('manSyncCashflow').checked;
+            if (!amount || amount <= 0) return;
+
+            const entryId = 'mw_' + Date.now();
+            const streamLabel = stream === 'salary' ? 'เงินเดือนประจำ' : 'วิ่งไรเดอร์งานเสริม';
+            const linkedTxId = syncCashflow ? 't_' + Date.now() + '_m' : null;
+
+            appData.manWorkLogs.unshift({
+                id: entryId,
+                stream,
+                amount,
+                date,
+                note: note || streamLabel,
+                linkedTxId
+            });
+
+            if (syncCashflow) {
+                const now = new Date();
+                const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                appData.transactions.unshift({
+                    id: linkedTxId,
+                    type: 'income',
+                    owner: 'me',
+                    category: stream === 'salary' ? 'เงินเดือน' : 'รายได้เสริม',
+                    amount,
+                    date,
+                    time: timeStr,
+                    note: `งานแมน (${streamLabel})${note ? `: ${note}` : ''}`
+                });
+            }
+
+            saveData();
+            document.getElementById('manAmount').value = '';
+            document.getElementById('manNote').value = '';
+            renderAll();
+            showToast(`บันทึกรายรับงานแมน (${streamLabel}) เรียบร้อย`);
+        }
+
+        function deleteManWorkLog(id) {
+            const log = appData.manWorkLogs.find(x => x.id === id);
+            appData.manWorkLogs = appData.manWorkLogs.filter(x => x.id !== id);
+            if (log && log.linkedTxId) {
+                appData.transactions = appData.transactions.filter(t => t.id !== log.linkedTxId);
+            }
+            saveData();
+            renderAll();
+            showToast('ลบรายการงานแมนแล้ว');
+        }
+
+        function renderManWork() {
+            const monthEl = document.getElementById('manWorkMonthFilter');
+            const selectedMonth = (monthEl && monthEl.value) || getCurrentMonthStr();
+            const logs = (appData.manWorkLogs || [])
+                .filter(l => (l.date || '').startsWith(selectedMonth))
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            let salarySum = 0, riderSum = 0;
+            logs.forEach(l => {
+                if (l.stream === 'salary') salarySum += Number(l.amount) || 0;
+                else riderSum += Number(l.amount) || 0;
+            });
+
+            const setText = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = txt;
+            };
+            setText('manSalaryTotal', formatTHB(salarySum));
+            setText('manRiderTotal', formatTHB(riderSum));
+            setText('manGrandTotal', formatTHB(salarySum + riderSum));
+            setText('manEntryCount', `${logs.length} รายการ`);
+
+            const tbody = document.getElementById('manWorkTableBody');
+            if (!tbody) return;
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">ยังไม่มีบันทึกรายรับงานแมนในเดือนนี้</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = logs.map(l => {
+                const isSalary = l.stream === 'salary';
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-2 whitespace-nowrap text-xs text-slate-600 font-medium">${l.date}</td>
+                        <td class="py-3 px-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${isSalary ? 'bg-zinc-900 text-white' : 'bg-mint-100 text-mint-800'}">
+                                ${isSalary ? 'เงินเดือนประจำ' : 'วิ่งไรเดอร์'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-2 text-slate-700">${l.note || '-'}</td>
+                        <td class="py-3 px-2 text-right font-bold text-emerald-700 whitespace-nowrap">+${formatTHB(l.amount)}</td>
+                        <td class="py-3 px-2 text-center">
+                            <button onclick="deleteManWorkLog('${l.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            safeCreateIcons();
+        }
+
+        function toggleDowCashflowHint() {
+            const typeEl = document.getElementById('dowEntryType');
+            const lblEl = document.getElementById('dowSyncCashflowLabel');
+            if (!typeEl || !lblEl) return;
+            if (typeEl.value === 'withdraw') {
+                lblEl.innerHTML = 'บันทึกลงใน <b>รายรับ-รายจ่าย</b> (ผู้บันทึก: แฟน) อัตโนมัติเมื่อถอนเงินเข้าบัญชี';
+            } else {
+                lblEl.innerHTML = 'บันทึกลงใน <b>รายรับ-รายจ่าย</b> ด้วย (แนะนำให้ติ๊กเฉพาะตอนถอนเงินจริง)';
+            }
+        }
+
+        function handleDowWorkSubmit(e) {
+            e.preventDefault();
+            const entryType = document.getElementById('dowEntryType').value;
+            const amount = Number(document.getElementById('dowAmount').value);
+            const date = document.getElementById('dowDate').value || getTodayStr();
+            const note = document.getElementById('dowNote').value.trim();
+            const syncCashflow = document.getElementById('dowSyncCashflow').checked;
+            if (!amount || amount <= 0) return;
+
+            const entryId = 'dw_' + Date.now();
+            const label = entryType === 'withdraw' ? 'ถอนเงิน TikTok' : 'ยอดไลฟ์สด TikTok';
+            const linkedTxId = syncCashflow ? 't_' + Date.now() + '_d' : null;
+
+            appData.dowWorkLogs.unshift({
+                id: entryId,
+                entryType,
+                amount,
+                date,
+                note: note || label,
+                linkedTxId
+            });
+
+            if (syncCashflow) {
+                const now = new Date();
+                const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                appData.transactions.unshift({
+                    id: linkedTxId,
+                    type: 'income',
+                    owner: 'partner',
+                    category: 'รายได้เสริม',
+                    amount,
+                    date,
+                    time: timeStr,
+                    note: `งานดาว (${label})${note ? `: ${note}` : ''}`
+                });
+            }
+
+            saveData();
+            document.getElementById('dowAmount').value = '';
+            document.getElementById('dowNote').value = '';
+            renderAll();
+            showToast(`บันทึก${label}เรียบร้อย`);
+        }
+
+        function deleteDowWorkLog(id) {
+            const log = appData.dowWorkLogs.find(x => x.id === id);
+            appData.dowWorkLogs = appData.dowWorkLogs.filter(x => x.id !== id);
+            if (log && log.linkedTxId) {
+                appData.transactions = appData.transactions.filter(t => t.id !== log.linkedTxId);
+            }
+            saveData();
+            renderAll();
+            showToast('ลบรายการงานดาวแล้ว');
+        }
+
+        function renderDowWork() {
+            const monthEl = document.getElementById('dowWorkMonthFilter');
+            const selectedMonth = (monthEl && monthEl.value) || getCurrentMonthStr();
+            const logs = (appData.dowWorkLogs || [])
+                .filter(l => (l.date || '').startsWith(selectedMonth))
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            let liveSum = 0, withdrawSum = 0;
+            logs.forEach(l => {
+                if (l.entryType === 'withdraw') withdrawSum += Number(l.amount) || 0;
+                else liveSum += Number(l.amount) || 0;
+            });
+            const pending = Math.max(0, liveSum - withdrawSum);
+
+            const setText = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = txt;
+            };
+            setText('dowLiveTotal', formatTHB(liveSum));
+            setText('dowWithdrawTotal', formatTHB(withdrawSum));
+            setText('dowPendingTotal', formatTHB(pending));
+
+            const tbody = document.getElementById('dowWorkTableBody');
+            if (!tbody) return;
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">ยังไม่มีบันทึกงานดาวในเดือนนี้</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = logs.map(l => {
+                const isWithdraw = l.entryType === 'withdraw';
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-2 whitespace-nowrap text-xs text-slate-600 font-medium">${l.date}</td>
+                        <td class="py-3 px-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${isWithdraw ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                                ${isWithdraw ? 'ถอนออกจาก TikTok' : 'ยอดไลฟ์สด'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-2 text-slate-700">${l.note || '-'}</td>
+                        <td class="py-3 px-2 text-right font-bold ${isWithdraw ? 'text-emerald-700' : 'text-zinc-900'} whitespace-nowrap">${isWithdraw ? '+' : ''}${formatTHB(l.amount)}</td>
+                        <td class="py-3 px-2 text-center">
+                            <button onclick="deleteDowWorkLog('${l.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            safeCreateIcons();
+        }
+
         // ================= 1. DASHBOARD =================
         function renderDashboard() {
-            const selectedMonth = document.getElementById('dashboardMonthFilter').value || getCurrentMonthStr();
+            const monthFilterEl = document.getElementById('dashboardMonthFilter');
+            const selectedMonth = (monthFilterEl && monthFilterEl.value) || getCurrentMonthStr();
             const [y, m] = selectedMonth.split('-');
             const thaiMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-            const monthText = `ข้อมูลประจำเดือน ${thaiMonths[parseInt(m, 10) - 1]} ${parseInt(y, 10) + 543}`;
-            document.getElementById('currentMonthLabel').innerText = monthText;
-            const overviewLabel = document.getElementById('overviewMonthLabel');
-            if (overviewLabel) overviewLabel.innerText = `${monthText} • สัดส่วนการใช้จ่าย งบประมาณ และความคืบหน้าการปลดหนี้`;
+            const monthIdx = Math.min(11, Math.max(0, (parseInt(m, 10) || 1) - 1));
+            const yearBE = (parseInt(y, 10) || new Date().getFullYear()) + 543;
+            const monthText = `ข้อมูลประจำเดือน ${thaiMonths[monthIdx]} ${yearBE}`;
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = text;
+            };
+
+            setText('currentMonthLabel', monthText);
+            setText('overviewMonthLabel', `${monthText} • สัดส่วนการใช้จ่าย งบประมาณ และความคืบหน้าการปลดหนี้`);
 
             const monthTxs = appData.transactions.filter(t => (t.date || '').startsWith(selectedMonth));
 
-            let incMe = 0, incPartner = 0, incShared = 0, totalExp = 0;
+            const { incMe, incPartner, totalInc } = computeCashflowIncomeForMonth(selectedMonth, monthTxs);
+            let totalExp = 0;
             const expByCat = {};
             let needs = 0, wants = 0, saveDebt = 0;
 
             monthTxs.forEach(t => {
                 const amt = Number(t.amount) || 0;
-                if (t.type === 'income') {
-                    if (t.owner === 'me') incMe += amt;
-                    else if (t.owner === 'partner') incPartner += amt;
-                    else incShared += amt;
-                } else {
+                if (t.type !== 'income') {
                     totalExp += amt;
                     expByCat[t.category] = (expByCat[t.category] || 0) + amt;
                     if (['อาหาร', 'เดินทาง', 'ค่าเช่าบ้าน', 'ของใช้จำเป็น'].includes(t.category)) needs += amt;
@@ -1513,21 +2138,31 @@
                 }
             });
 
-            const totalInc = incMe + incPartner + incShared;
             const netBal = totalInc - totalExp;
 
-            document.getElementById('dashTotalIncome').innerText = formatTHB(totalInc);
-            document.getElementById('dashIncomeMe').innerText = `${appData.settings.myName}: ${formatTHB(incMe)}`;
-            document.getElementById('dashIncomePartner').innerText = `${appData.settings.partnerName}: ${formatTHB(incPartner)}`;
-            document.getElementById('dashTotalExpense').innerText = formatTHB(totalExp);
-            document.getElementById('dashExpenseSub').innerText = totalInc > 0 ? `คิดเป็น ${Math.round((totalExp/totalInc)*100)}% ของรายรับ` : 'ยังไม่มีรายรับเดือนนี้';
-            document.getElementById('dashNetBalance').innerText = formatTHB(netBal);
-            document.getElementById('dashNetBalance').className = `text-3xl sm:text-4xl font-bold ${netBal >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            setText('dashTotalIncome', formatTHB(totalInc));
+            setText('dashIncomeMe', `${appData.settings.myName}: ${formatTHB(incMe)}`);
+            setText('dashIncomePartner', `${appData.settings.partnerName}: ${formatTHB(incPartner)}`);
+            setText('dashTotalExpense', formatTHB(totalExp));
+            setText('dashExpenseSub', totalInc > 0 ? `คิดเป็น ${Math.round((totalExp/totalInc)*100)}% ของรายรับ` : 'ยังไม่มีรายรับเดือนนี้');
+            setText('dashNetBalance', formatTHB(netBal));
+            const netBalEl = document.getElementById('dashNetBalance');
+            if (netBalEl) {
+                netBalEl.className = `text-3xl sm:text-4xl font-bold ${netBal >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            }
 
-            const setText = (id, text) => {
-                const el = document.getElementById(id);
-                if (el) el.innerText = text;
-            };
+            // Work summary cards on dashboard
+            const manMonth = (appData.manWorkLogs || []).filter(l => (l.date || '').startsWith(selectedMonth));
+            const manSal = manMonth.filter(l => l.stream === 'salary').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+            const manRid = manMonth.filter(l => l.stream !== 'salary').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+            const dowMonth = (appData.dowWorkLogs || []).filter(l => (l.date || '').startsWith(selectedMonth));
+            const dowLive = dowMonth.filter(l => l.entryType !== 'withdraw').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+            const dowWith = dowMonth.filter(l => l.entryType === 'withdraw').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+
+            setText('dashManWorkTotal', formatTHB(manSal + manRid));
+            setText('dashManWorkSub', `เงินเดือน ${formatTHB(manSal)} • ไรเดอร์ ${formatTHB(manRid)}`);
+            setText('dashDowWorkTotal', formatTHB(dowLive));
+            setText('dashDowWorkSub', `ยอดไลฟ์ ${formatTHB(dowLive)} • ถอนแล้ว ${formatTHB(dowWith)}`);
 
             // Ratios
             setText('ratioNeeds', totalInc > 0 ? `${Math.round((needs/totalInc)*100)}%` : '0%');
@@ -1740,21 +2375,16 @@
 
                 return `
                     <tr class="${rowClass} transition ${isPaidOff ? 'opacity-60' : ''}">
-                        <!-- ซ้าย: ชื่อหนี้ + เจ้าของ + ยอดคงเหลือ -->
                         <td class="py-2.5 px-2 align-middle">
                             <div class="font-bold text-navy-900 text-sm truncate">${d.name}</div>
                             <div class="text-[11px] text-slate-500 truncate">
                                 ${getOwnerLabel(d.owner)} • เหลือ ${formatTHB(d.remaining)}
                             </div>
                         </td>
-
-                        <!-- กลาง: คอลัมน์แนวยาวแสดงกำหนดวันจ่าย -->
                         <td class="py-2.5 px-2 align-middle text-center border-x border-slate-100 w-24 sm:w-28">
                             <div class="text-xs font-bold text-navy-900">วันที่ ${d.dueDay}</div>
                             <span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-full mt-0.5 ${dueChipClass}">${daysText}</span>
                         </td>
-
-                        <!-- ขวา: ตัวเลขหาวันละ + ปุ่มจ่ายสีเขียวอ่อนข้างหลังตัวเลข + แก้ไข/ลบ -->
                         <td class="py-2.5 px-2 align-middle text-right">
                             <div class="inline-flex items-center justify-end gap-1.5 shrink-0">
                                 <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-xl px-2 py-1">
@@ -1850,11 +2480,11 @@
                 id: id || 'd_' + Date.now(),
                 name: document.getElementById('debtName').value.trim(),
                 owner: document.getElementById('debtOwner').value,
-                dueDay: Math.min(31, Math.max(1, Number(document.getElementById('debtDueDay').value))),
-                original: Number(document.getElementById('debtOriginal').value),
-                remaining: Number(document.getElementById('debtRemaining').value),
+                dueDay: Math.min(31, Math.max(1, Number(document.getElementById('debtDueDay').value) || 1)),
+                original: Math.max(0, Number(document.getElementById('debtOriginal').value) || 0),
+                remaining: Math.max(0, Number(document.getElementById('debtRemaining').value) || 0),
                 interest: 0,
-                minPay: Number(document.getElementById('debtMinPay').value)
+                minPay: Math.max(0, Number(document.getElementById('debtMinPay').value) || 0)
             };
             if (id) {
                 const idx = appData.debts.findIndex(x => x.id === id);
@@ -1885,6 +2515,9 @@
             document.getElementById('payDebtSubtitle').innerText = `กำลังจ่ายหนี้: ${d.name} (คงเหลือ ${formatTHB(d.remaining)})`;
             document.getElementById('payDebtAmount').value = Math.min(d.minPay || d.remaining, d.remaining);
             document.getElementById('payDebtOwner').value = d.owner;
+            document.getElementById('payDebtDate').value = getTodayStr();
+            document.getElementById('payDebtNote').value = '';
+            document.getElementById('payDebtRecordCashflow').checked = true;
             openModal('payDebtModal');
         }
 
@@ -1893,23 +2526,35 @@
             const id = document.getElementById('payDebtId').value;
             const amount = Number(document.getElementById('payDebtAmount').value);
             const owner = document.getElementById('payDebtOwner').value;
+            const payDate = document.getElementById('payDebtDate').value || getTodayStr();
+            const customNote = document.getElementById('payDebtNote').value.trim();
+            const shouldRecordCashflow = document.getElementById('payDebtRecordCashflow').checked;
             const d = appData.debts.find(x => x.id === id);
-            if (!d) return;
+            if (!d || !amount || amount <= 0) return;
 
             d.remaining = Math.max(0, d.remaining - amount);
-            appData.transactions.unshift({
-                id: 't_' + Date.now(),
-                type: 'expense',
-                owner,
-                category: 'จ่ายหนี้',
-                amount,
-                date: getTodayStr(),
-                note: `จ่ายหนี้: ${d.name}`
-            });
+            if (shouldRecordCashflow) {
+                const now = new Date();
+                const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                appData.transactions.unshift({
+                    id: 't_' + Date.now(),
+                    type: 'expense',
+                    owner,
+                    category: 'จ่ายหนี้',
+                    amount,
+                    date: payDate,
+                    time: timeStr,
+                    note: customNote ? `จ่ายหนี้: ${d.name} (${customNote})` : `จ่ายหนี้: ${d.name}`
+                });
+            }
             saveData();
             closeModal('payDebtModal');
             renderAll();
-            showToast(`พวกเราเก่งมากๆ! 🎉 จ่าย ${d.name} เรียบร้อยแล้ว`);
+            showToast(
+                shouldRecordCashflow
+                    ? `พวกเราเก่งมากๆ! 🎉 จ่าย ${d.name} และบันทึกลงรายรับ-รายจ่ายแล้ว`
+                    : `หักยอดหนี้ ${d.name} เรียบร้อย (ไม่ได้บันทึกลงรายรับ-รายจ่าย)`
+            );
         }
 
         // ================= 3. CASHFLOW =================
@@ -1923,13 +2568,15 @@
             const form = e.target;
             const timeVal = form.time ? form.time.value.trim() : '';
             const noteVal = form.note ? form.note.value.trim() : '';
+            const amt = Number(form.amount.value);
+            if (!amt || amt <= 0) return;
             const tx = {
                 id: 't_' + Date.now(),
                 type: form.type.value,
                 owner: form.owner.value,
                 category: form.category.value,
-                amount: Number(form.amount.value),
-                date: form.date.value,
+                amount: amt,
+                date: form.date.value || getTodayStr(),
                 time: timeVal || '',
                 note: noteVal
             };
@@ -1986,6 +2633,7 @@
             if (fMonth) list = list.filter(t => (t.date || '').startsWith(fMonth));
             if (fOwner !== 'all') list = list.filter(t => t.owner === fOwner);
             if (fType !== 'all') list = list.filter(t => t.type === fType);
+            list = list.filter(t => t.type !== 'income' || isAllowedCashflowIncomeTx(t));
 
             const datesDesc = [...new Set(list.map(t => t.date).filter(Boolean))];
             return { list, datesDesc };
@@ -2066,8 +2714,8 @@
 
             let dayInc = 0, dayExp = 0;
             dayItems.forEach(t => {
-                if (t.type === 'income') dayInc += Number(t.amount) || 0;
-                else dayExp += Number(t.amount) || 0;
+                if (t.type === 'income' && isAllowedCashflowIncomeTx(t)) dayInc += Number(t.amount) || 0;
+                else if (t.type === 'expense') dayExp += Number(t.amount) || 0;
             });
             const dayNet = dayInc - dayExp;
             const incEl = document.getElementById('txDayIncome');
@@ -2078,6 +2726,42 @@
             if (netEl) {
                 netEl.innerText = (dayNet >= 0 ? '+' : '-') + formatTHB(Math.abs(dayNet));
                 netEl.className = `text-xs sm:text-sm font-bold ${dayNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+            }
+
+            // Daily Food Budget Calculation
+            const dayFoodSpent = dayItems
+                .filter(t => t.type === 'expense' && t.category === 'อาหาร')
+                .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+            const dailyFoodLimit = Number((appData.settings && appData.settings.dailyFoodBudget) || 0);
+            const foodBox = document.getElementById('dailyFoodBudgetBox');
+            const foodBadge = document.getElementById('foodBudgetStatusBadge');
+            const foodSummary = document.getElementById('foodBudgetSummaryText');
+            const foodBar = document.getElementById('foodBudgetBar');
+
+            if (foodBox && foodBadge && foodSummary && foodBar) {
+                if (dailyFoodLimit > 0) {
+                    const pct = Math.min(100, Math.round((dayFoodSpent / dailyFoodLimit) * 100));
+                    const diff = dailyFoodLimit - dayFoodSpent;
+                    const isOver = diff < 0;
+
+                    foodBox.className = isOver
+                        ? 'bg-rose-50/80 border border-rose-200 rounded-xl p-3 space-y-2'
+                        : 'bg-amber-50/60 border border-amber-200/80 rounded-xl p-3 space-y-2';
+                    foodBadge.className = isOver
+                        ? 'text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold'
+                        : 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold';
+                    foodBadge.innerText = isOver ? `เกินงบ ${formatTHB(Math.abs(diff))}` : `เหลือ ${formatTHB(diff)}`;
+                    foodSummary.innerText = `${formatTHB(dayFoodSpent)} / ${formatTHB(dailyFoodLimit)}`;
+                    foodBar.className = `h-full rounded-full transition-all duration-300 ${isOver ? 'bg-rose-500' : (pct >= 80 ? 'bg-amber-500' : 'bg-mint-500')}`;
+                    foodBar.style.width = `${pct}%`;
+                } else {
+                    foodBox.className = 'bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2';
+                    foodBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600';
+                    foodBadge.innerText = 'ยังไม่ตั้งงบ';
+                    foodSummary.innerText = `กินวันนี้ ${formatTHB(dayFoodSpent)}`;
+                    foodBar.className = 'h-full bg-slate-300 rounded-full transition-all duration-300';
+                    foodBar.style.width = '0%';
+                }
             }
 
             const tbody = document.getElementById('txTableBody');
@@ -2181,11 +2865,13 @@
 
         function handleGoalSubmit(e) {
             e.preventDefault();
+            const target = Math.max(1, Number(document.getElementById('goalTarget').value) || 0);
+            const current = Math.max(0, Number(document.getElementById('goalCurrent').value) || 0);
             appData.goals.push({
                 id: 'g_' + Date.now(),
                 name: document.getElementById('goalName').value.trim(),
-                target: Number(document.getElementById('goalTarget').value),
-                current: Number(document.getElementById('goalCurrent').value)
+                target,
+                current
             });
             saveData();
             closeModal('goalModal');
@@ -2196,7 +2882,7 @@
 
         function topUpGoal(id) {
             const inp = document.getElementById(`topup_${id}`);
-            const amt = Number(inp.value);
+            const amt = Number(inp && inp.value);
             if (!amt || amt <= 0) return;
             const g = appData.goals.find(x => x.id === id);
             if (!g) return;
@@ -2223,12 +2909,26 @@
         }
 
         // ================= 5. SETTINGS & SYNC =================
+        function openDailyFoodBudgetPrompt() {
+            switchTab('settings');
+            setTimeout(() => {
+                const inp = document.getElementById('settingDailyFoodBudget');
+                if (inp) {
+                    inp.focus();
+                    inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 120);
+        }
+
         function saveNames() {
             appData.settings.myName = document.getElementById('settingMyName').value.trim() || 'ฉัน';
             appData.settings.partnerName = document.getElementById('settingPartnerName').value.trim() || 'แฟน';
+            const foodInp = document.getElementById('settingDailyFoodBudget');
+            const foodVal = foodInp ? Math.max(0, Number(foodInp.value) || 0) : 0;
+            appData.settings.dailyFoodBudget = foodVal;
             saveData();
             renderAll();
-            showToast('อัปเดตชื่อเรียกเรียบร้อย');
+            showToast('อัปเดตชื่อเรียกและวงเงินกินต่อวันเรียบร้อย');
         }
 
         function exportData() {
@@ -2249,8 +2949,9 @@
             reader.onload = (ev) => {
                 try {
                     const parsed = JSON.parse(ev.target.result);
-                    if (parsed.settings && Array.isArray(parsed.debts)) {
+                    if (parsed && typeof parsed === 'object' && parsed.settings && Array.isArray(parsed.debts)) {
                         appData = parsed;
+                        ensureDataShape();
                         saveData();
                         renderAll();
                         showToast('นำเข้าข้อมูลสำเร็จ!');
@@ -2294,18 +2995,26 @@
             topUpGoal, deleteGoal, saveNames, exportData, importData,
             confirmClearSampleData, confirmResetAll,
             createNewRoom, handleJoinRoom, copyRoomCode, copyShareLink,
-            rotateQuote
+            rotateQuote, openDailyFoodBudgetPrompt,
+            handleManWorkSubmit, deleteManWorkLog, renderManWork,
+            handleDowWorkSubmit, deleteDowWorkLog, renderDowWork, toggleDowCashflowHint
         });
 
         window.onload = function() {
+            const currentMonth = getCurrentMonthStr();
             const dashMonthEl = document.getElementById('dashboardMonthFilter');
-            if (dashMonthEl) dashMonthEl.value = getCurrentMonthStr();
+            if (dashMonthEl) dashMonthEl.value = currentMonth;
+            const manMonthEl = document.getElementById('manWorkMonthFilter');
+            if (manMonthEl) manMonthEl.value = currentMonth;
+            const dowMonthEl = document.getElementById('dowWorkMonthFilter');
+            if (dowMonthEl) dowMonthEl.value = currentMonth;
             const txMonthEl = document.getElementById('txFilterMonth');
-            if (txMonthEl) txMonthEl.value = getCurrentMonthStr();
+            if (txMonthEl) txMonthEl.value = currentMonth;
             startQuoteRotation();
             switchTab('dashboard');
             renderAll();
             initAuthAndRoom();
+            dismissMobileSplash();
         };
     </script>
 </body>
