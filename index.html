@@ -765,8 +765,19 @@
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ================= FIREBASE SETUP =================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'couplefin-app';
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyAiwwvqSiD2N3BoSVxetjwUQDx_mJLYcjw",
+            authDomain: "couplefin-app.firebaseapp.com",
+            projectId: "couplefin-app",
+            storageBucket: "couplefin-app.firebasestorage.app",
+            messagingSenderId: "387781391237",
+            appId: "1:387781391237:web:573f3a494523746cbd4aec",
+            measurementId: "G-0CZ42M8NZP"
+        };
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : defaultFirebaseConfig;
         let app, db, auth, currentUser = null;
         let currentRoomCode = null;
         let unsubscribeRoom = null;
