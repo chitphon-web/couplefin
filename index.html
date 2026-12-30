@@ -991,82 +991,56 @@
                             </label>
                         </div>
                     </div>
-                </div>
 
-                <!-- Danger Zone -->
-                <div class="bg-rose-50 rounded-2xl p-6 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h3 class="font-semibold text-rose-900">ล้างข้อมูลทั้งหมดในแอป</h3>
-                        <p class="text-xs text-rose-700 mt-1">ข้อมูลรายการหนี้ รายรับ-รายจ่าย และเป้าหมายทั้งหมดจะถูกลบถาวร (ไม่สามารถกู้คืนได้หากไม่ได้ Export)</p>
-                    </div>
-                    <button onclick="confirmResetAll()" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition shrink-0">
-                        รีเซ็ตข้อมูลทั้งหมด
-                    </button>
-                </div>
-
-                <!-- Developer Credit Bar (Settings) -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 card-shadow flex flex-col gap-2 text-xs text-slate-600">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 font-semibold text-zinc-800">
-                                <span class="px-1.5 py-0.5 rounded bg-zinc-900 text-white text-[10px] font-mono">DEV</span>
-                                รายละเอียดผู้พัฒนา
+                    <!-- iPhone / Browser Notification Card -->
+                    <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-100 space-y-4 md:col-span-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="font-semibold text-navy-900 flex items-center gap-2">
+                                <i data-lucide="bell-ring" class="w-5 h-5 text-amber-500"></i> การแจ้งเตือนบน iPhone / เบราว์เซอร์
+                            </h3>
+                            <span id="notifStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 w-fit">
+                                กำลังตรวจสอบ...
                             </span>
-                            <span class="px-2 py-0.5 rounded-full bg-mint-50 text-mint-700 border border-mint-200 font-mono text-[10px] font-semibold">v1.6.0</span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <span>กำกับการทำโดย <strong class="text-zinc-900 font-semibold">Man Chitphon</strong></span>
-                            <span class="text-slate-300">•</span>
-                            <span>จัดทำโดย <strong class="text-zinc-900 font-semibold">Genmini</strong></span>
-                        </div>
-                    </div>
-                    <p class="text-[11px] text-slate-500 border-t border-slate-100 pt-2 leading-relaxed">
-                        <strong class="text-zinc-700 font-medium">สร้างมาเพื่อ:</strong> ให้คู่รักใช้จดรายรับ-รายจ่าย วางแผนปลดหนี้รายวัน ตั้งงบประมาณ เก็บกระปุกเป้าหมาย และซิงก์ข้อมูลแบบเรียลไทม์ด้วยกันเพื่อสร้างวินัยทางการเงินระยะยาว
-                    </p>
-                    <p class="text-[10px] text-zinc-400">
-                        Release v1.6.0: ตรวจเช็กบัคครบถ้วน + เพิ่มความปลอดภัยการนำเข้า/คำนวณข้อมูล + พร้อมอัปเดตใช้งานจริง
-                    </p>
-                </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            แจ้งเตือนอัตโนมัติเพื่อให้มีวินัยในการจด: <b>"โปรดระบุรายจ่ายวันต่อวัน"</b> ทั้งรอบเช้าและรอบเย็น รวมถึง <b>หนี้/บิลใกล้ครบกำหนดภายใน 3 วัน</b> และ <b>ค่าอาหารเกินงบ</b>
+                            <span class="block mt-1 text-amber-700">
+                                บน iPhone (iOS 16.4+): เปิดผ่าน Safari → กด <b>แชร์</b> → <b>เพิ่มไปยังหน้าจอโฮม</b> แล้วเปิดแอปจากไอคอนนั้นก่อนกดเปิดแจ้งเตือน
+                            </span>
+                        </p>
 
-                <!-- Partner-Friendly Quick Guide (Settings) -->
-                <div class="bg-mint-50/70 rounded-2xl p-5 border border-mint-200 card-shadow space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-mint-600 text-white flex items-center justify-center shrink-0">
-                                <i data-lucide="book-heart" class="w-5 h-5"></i>
+                        <!-- Daily Morning & Evening Reminder Settings -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                            <label class="flex items-center gap-2.5 text-sm font-semibold text-navy-900 cursor-pointer">
+                                <input type="checkbox" id="settingDailyReminderEnabled" class="rounded border-slate-400 text-mint-600 focus:ring-mint-500">
+                                <span>เปิดเตือนให้ระบุรายจ่ายวันต่อวัน (เช้า & เย็น)</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">เวลาแจ้งเตือนรอบเช้า</label>
+                                    <input type="time" id="settingReminderMorningTime" value="09:00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">เวลาแจ้งเตือนรอบเย็น</label>
+                                    <input type="time" id="settingReminderEveningTime" value="20:00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-mint-500">
+                                </div>
                             </div>
-                            <div>
-                                <h3 class="font-bold text-zinc-900 text-sm sm:text-base">คู่มือฉบับเข้าใจง่าย (สำหรับแฟน)</h3>
-                                <p class="text-xs text-zinc-600">อ่าน 30 วินาทีก็ใช้เป็น ไม่ต้องจำศัพท์การเงินให้ปวดหัว</p>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <span class="text-[11px] text-slate-500">ระบบจะซิงก์เวลาแจ้งเตือนนี้ไปยังเครื่องแฟนด้วย</span>
+                                <button type="button" onclick="saveNotificationSettings()" class="bg-mint-600 hover:bg-mint-700 text-white px-4 py-2 rounded-xl text-xs font-semibold transition shrink-0">
+                                    บันทึกเวลาแจ้งเตือน
+                                </button>
                             </div>
                         </div>
-                        <button type="button" onclick="openQuickAddModal()" class="bg-mint-600 hover:bg-mint-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
-                            <i data-lucide="plus" class="w-4 h-4"></i> ลองกดจดด่วน
-                        </button>
-                    </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div class="bg-white rounded-xl p-3.5 border border-mint-100 space-y-1">
-                            <div class="font-bold text-zinc-900">1. จ่ายตังค์เสร็จ → กด "จดด่วน"</div>
-                            <p class="text-zinc-600 leading-relaxed">เลือก <b>รายจ่าย</b> หรือ <b>รายรับ</b> → เลือกใครเป็นคนจ่าย → ใส่ยอดเงิน → กดบันทึก จบเลย ไม่ต้องคิดเยอะ</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" onclick="requestAppNotificationPermission()" class="bg-navy-900 hover:bg-navy-800 text-white py-2.5 px-4 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition">
+                                <i data-lucide="bell" class="w-4 h-4"></i> เปิดรับการแจ้งเตือน
+                            </button>
+                            <button type="button" onclick="sendTestNotification()" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 py-2.5 px-4 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition">
+                                <i data-lucide="send" class="w-4 h-4"></i> ทดสอบส่งแจ้งเตือน
+                            </button>
                         </div>
-                        <div class="bg-white rounded-xl p-3.5 border border-mint-100 space-y-1">
-                            <div class="font-bold text-zinc-900">2. อยากดูย้อนหลัง → เปิด "จดบัญชี"</div>
-                            <p class="text-zinc-600 leading-relaxed">เป็นสมุด 1 หน้าต่อ 1 วัน กด <b>พลิกย้อนวัน</b> หรือปัดซ้าย-ขวาบนมือถือเพื่อดูว่าวันนี้ใช้ไปเท่าไหร่</p>
-                        </div>
-                        <div class="bg-white rounded-xl p-3.5 border border-mint-100 space-y-1">
-                            <div class="font-bold text-zinc-900">3. จ่ายหนี้ → เข้า "หนี้ที่ต้องจ่าย"</div>
-                            <p class="text-zinc-600 leading-relaxed">ดูว่าต้องเก็บวันละกี่บาท พอจ่ายจริงให้กดปุ่ม <b>จ่าย</b> สีเขียวอ่อน ระบบจะหักหนี้และจดรายจ่ายให้เอง</p>
-                        </div>
-                        <div class="bg-white rounded-xl p-3.5 border border-mint-100 space-y-1">
-                            <div class="font-bold text-zinc-900">4. ข้อมูลไม่ตรงกัน → เช็ก "รหัสห้อง"</div>
-                            <p class="text-zinc-600 leading-relaxed">ต้องใช้ <b>รหัสห้องเดียวกัน</b> ทั้ง 2 เครื่อง ถ้าจุดเขียวขึ้นว่า <b>ออนไลน์</b> แปลว่าเชื่อมกันแล้ว</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white/90 rounded-xl px-3.5 py-2.5 border border-mint-200/80 text-[11px] text-zinc-700 flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-mint-600 shrink-0"></i>
-                        <span><b>ทริคกันงง:</b> ถ้าเผลอกดผิดหรือตัวเลขเพี้ยน ไม่ต้องเครียด แค่กดถังขยะลบ หรือทักบอกแฟนให้ช่วยแก้ได้ตลอด</span>
                     </div>
                 </div>
             </section>
@@ -1340,7 +1314,10 @@
                     partnerName: 'แฟน',
                     strategy: 'snowball',
                     extraDebtBudget: 0,
-                    dailyFoodBudget: 300
+                    dailyFoodBudget: 300,
+                    dailyReminderEnabled: true,
+                    reminderMorningTime: '09:00',
+                    reminderEveningTime: '20:00'
                 },
                 budgets: {},
                 debts: [],
@@ -1448,7 +1425,16 @@
 
             return {
                 isSample: true,
-                settings: { myName: 'ฉัน', partnerName: 'แฟน', strategy: 'snowball', extraDebtBudget: 0, dailyFoodBudget: 350 },
+                settings: {
+                    myName: 'ฉัน',
+                    partnerName: 'แฟน',
+                    strategy: 'snowball',
+                    extraDebtBudget: 0,
+                    dailyFoodBudget: 350,
+                    dailyReminderEnabled: true,
+                    reminderMorningTime: '09:00',
+                    reminderEveningTime: '20:00'
+                },
                 budgets: { 'อาหาร': 12000, 'เดินทาง': 3500, 'บันเทิง': 3000, 'ของใช้จำเป็น': 2500 },
                 debts: [
                     { id: 'd_1', name: 'ผ่อนรถ', owner: 'shared', dueDay: 5, original: 240000, remaining: 145000, interest: 2.5, minPay: 8500 },
@@ -1485,8 +1471,22 @@
         function ensureDataShape() {
             if (!appData || typeof appData !== 'object') appData = getEmptyData();
             if (!appData.settings || typeof appData.settings !== 'object') {
-                appData.settings = { myName: 'ฉัน', partnerName: 'แฟน', strategy: 'snowball', extraDebtBudget: 0, dailyFoodBudget: 300 };
+                appData.settings = {
+                    myName: 'ฉัน',
+                    partnerName: 'แฟน',
+                    strategy: 'snowball',
+                    extraDebtBudget: 0,
+                    dailyFoodBudget: 300,
+                    dailyReminderEnabled: true,
+                    reminderMorningTime: '09:00',
+                    reminderEveningTime: '20:00'
+                };
             }
+            if (typeof appData.settings.dailyReminderEnabled !== 'boolean') {
+                appData.settings.dailyReminderEnabled = true;
+            }
+            if (!appData.settings.reminderMorningTime) appData.settings.reminderMorningTime = '09:00';
+            if (!appData.settings.reminderEveningTime) appData.settings.reminderEveningTime = '20:00';
             if (!appData.budgets || typeof appData.budgets !== 'object') appData.budgets = {};
             if (!Array.isArray(appData.debts)) appData.debts = [];
             if (!Array.isArray(appData.transactions)) appData.transactions = [];
@@ -1865,12 +1865,18 @@
             const myInp = document.getElementById('settingMyName');
             const partnerInp = document.getElementById('settingPartnerName');
             const foodBudgetInp = document.getElementById('settingDailyFoodBudget');
+            const remEnabledEl = document.getElementById('settingDailyReminderEnabled');
+            const remMorningEl = document.getElementById('settingReminderMorningTime');
+            const remEveningEl = document.getElementById('settingReminderEveningTime');
             if (myInp && document.activeElement !== myInp) myInp.value = appData.settings.myName || 'ฉัน';
             if (partnerInp && document.activeElement !== partnerInp) partnerInp.value = appData.settings.partnerName || 'แฟน';
             if (foodBudgetInp && document.activeElement !== foodBudgetInp) {
                 const val = Number(appData.settings && appData.settings.dailyFoodBudget);
                 foodBudgetInp.value = val > 0 ? val : '';
             }
+            if (remEnabledEl) remEnabledEl.checked = appData.settings.dailyReminderEnabled !== false;
+            if (remMorningEl && document.activeElement !== remMorningEl) remMorningEl.value = appData.settings.reminderMorningTime || '09:00';
+            if (remEveningEl && document.activeElement !== remEveningEl) remEveningEl.value = appData.settings.reminderEveningTime || '20:00';
 
             renderDashboard();
             renderManWork();
@@ -1879,6 +1885,7 @@
             renderDailyPlan();
             renderCashflow();
             renderGoals();
+            updateNotifStatusUI();
             safeCreateIcons();
         }
 
@@ -2931,6 +2938,17 @@
             showToast('อัปเดตชื่อเรียกและวงเงินกินต่อวันเรียบร้อย');
         }
 
+        function saveNotificationSettings() {
+            const enabledEl = document.getElementById('settingDailyReminderEnabled');
+            const morningEl = document.getElementById('settingReminderMorningTime');
+            const eveningEl = document.getElementById('settingReminderEveningTime');
+            appData.settings.dailyReminderEnabled = enabledEl ? !!enabledEl.checked : true;
+            appData.settings.reminderMorningTime = (morningEl && morningEl.value) || '09:00';
+            appData.settings.reminderEveningTime = (eveningEl && eveningEl.value) || '20:00';
+            saveData();
+            showToast(`บันทึกเวลาแจ้งเตือนแล้ว (เช้า ${appData.settings.reminderMorningTime} • เย็น ${appData.settings.reminderEveningTime})`);
+        }
+
         function exportData() {
             const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -2984,6 +3002,141 @@
             });
         }
 
+        // ================= 6. NOTIFICATIONS (iOS / BROWSER) =================
+        let reminderIntervalId = null;
+
+        function updateNotifStatusUI() {
+            const badge = document.getElementById('notifStatusBadge');
+            if (!badge) return;
+            if (!('Notification' in window)) {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 w-fit';
+                badge.innerText = 'เบราว์เซอร์นี้ไม่รองรับ (ลองเปิดผ่านหน้าจอโฮม)';
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 w-fit';
+                badge.innerText = 'เปิดใช้งานแล้ว';
+            } else if (Notification.permission === 'denied') {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 w-fit';
+                badge.innerText = 'ถูกปิดกั้นในเครื่อง';
+            } else {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 w-fit';
+                badge.innerText = 'ยังไม่ได้เปิดสิทธิ์';
+            }
+        }
+
+        function requestAppNotificationPermission() {
+            if (!('Notification' in window)) {
+                showToast('iPhone ต้องเพิ่มลงหน้าจอโฮมก่อนเปิดแจ้งเตือนครับ');
+                updateNotifStatusUI();
+                return;
+            }
+            Notification.requestPermission().then((perm) => {
+                updateNotifStatusUI();
+                if (perm === 'granted') {
+                    showToast('เปิดรับการแจ้งเตือนเรียบร้อย!');
+                    checkSmartAlertsAndNotify(true);
+                } else {
+                    showToast('ยังไม่ได้อนุญาตการแจ้งเตือน');
+                }
+            }).catch(() => {
+                showToast('ไม่สามารถขอสิทธิ์แจ้งเตือนได้');
+            });
+        }
+
+        function sendTestNotification() {
+            if (!('Notification' in window) || Notification.permission !== 'granted') {
+                showToast('กรุณากด "เปิดรับการแจ้งเตือน" ก่อนครับ');
+                return;
+            }
+            try {
+                new Notification('MAN&DOW Money', {
+                    body: 'โปรดระบุรายจ่ายวันต่อวัน! (ทดสอบการแจ้งเตือนสำเร็จ)',
+                    tag: 'couplefin-test'
+                });
+                showToast('ส่งแจ้งเตือนทดสอบแล้ว');
+            } catch (e) {
+                showToast('iPhone ต้องเปิดจากไอคอนหน้าจอโฮมครับ');
+            }
+        }
+
+        function checkDailyExpenseReminder() {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            if (!appData.settings || appData.settings.dailyReminderEnabled === false) return;
+
+            const now = new Date();
+            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const today = getTodayStr();
+            const morningTime = appData.settings.reminderMorningTime || '09:00';
+            const eveningTime = appData.settings.reminderEveningTime || '20:00';
+
+            if (hhmm === morningTime) {
+                const key = `couplefin_rem_morning_${today}_${morningTime}`;
+                if (!localStorage.getItem(key)) {
+                    try {
+                        new Notification('แจ้งเตือนรอบเช้า • MAN&DOW Money', {
+                            body: 'โปรดระบุรายจ่ายวันต่อวัน เพื่อสร้างวินัยการเงินไปด้วยกันครับ',
+                            tag: 'couplefin-daily-morning'
+                        });
+                        localStorage.setItem(key, '1');
+                    } catch (e) {}
+                }
+            }
+
+            if (hhmm === eveningTime) {
+                const key = `couplefin_rem_evening_${today}_${eveningTime}`;
+                if (!localStorage.getItem(key)) {
+                    try {
+                        new Notification('แจ้งเตือนรอบเย็น • MAN&DOW Money', {
+                            body: 'โปรดระบุรายจ่ายวันต่อวัน ก่อนเข้านอนอย่าลืมเช็กยอดที่จ่ายไปวันนี้ครับ',
+                            tag: 'couplefin-daily-evening'
+                        });
+                        localStorage.setItem(key, '1');
+                    } catch (e) {}
+                }
+            }
+        }
+
+        function startDailyReminderScheduler() {
+            if (reminderIntervalId) clearInterval(reminderIntervalId);
+            checkDailyExpenseReminder();
+            reminderIntervalId = setInterval(checkDailyExpenseReminder, 30000);
+        }
+
+        function checkSmartAlertsAndNotify(forceShow = false) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            const today = getTodayStr();
+            if (!forceShow && sessionStorage.getItem('couplefin_notified_day') === today) return;
+
+            const messages = [];
+            const urgentDebts = (appData.debts || []).filter(d => d.remaining > 0 && getDaysUntilDue(d.dueDay) <= 3);
+            if (urgentDebts.length > 0) {
+                const first = urgentDebts[0];
+                const days = getDaysUntilDue(first.dueDay);
+                messages.push(`บิลใกล้ครบกำหนด: ${first.name} (${days === 0 ? 'วันนี้!' : `อีก ${days} วัน`})`);
+            }
+
+            const dailyFoodLimit = Number((appData.settings && appData.settings.dailyFoodBudget) || 0);
+            if (dailyFoodLimit > 0) {
+                const spentFoodToday = (appData.transactions || [])
+                    .filter(t => t.date === today && t.type === 'expense' && t.category === 'อาหาร')
+                    .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                if (spentFoodToday > dailyFoodLimit) {
+                    messages.push(`ค่าอาหารวันนี้เกินงบแล้ว (${formatTHB(spentFoodToday)} / ${formatTHB(dailyFoodLimit)})`);
+                }
+            }
+
+            if (messages.length > 0) {
+                try {
+                    new Notification('แจ้งเตือน MAN&DOW Money', {
+                        body: messages.join(' • '),
+                        tag: 'couplefin-smart-alert'
+                    });
+                    sessionStorage.setItem('couplefin_notified_day', today);
+                } catch (e) {}
+            }
+        }
+
         // ================= INIT =================
         Object.assign(window, {
             switchTab, renderAll, openQuickAddModal, openModal, closeModal,
@@ -2992,12 +3145,13 @@
             handlePayDebtSubmit, handleTxSubmit, deleteTx, renderCashflow,
             handleTxFilterChange, flipTxDayPage, jumpTxDayPage,
             openBudgetModal, saveBudgets, openGoalModal, handleGoalSubmit,
-            topUpGoal, deleteGoal, saveNames, exportData, importData,
+            topUpGoal, deleteGoal, saveNames, saveNotificationSettings, exportData, importData,
             confirmClearSampleData, confirmResetAll,
             createNewRoom, handleJoinRoom, copyRoomCode, copyShareLink,
             rotateQuote, openDailyFoodBudgetPrompt,
             handleManWorkSubmit, deleteManWorkLog, renderManWork,
-            handleDowWorkSubmit, deleteDowWorkLog, renderDowWork, toggleDowCashflowHint
+            handleDowWorkSubmit, deleteDowWorkLog, renderDowWork, toggleDowCashflowHint,
+            requestAppNotificationPermission, sendTestNotification
         });
 
         window.onload = function() {
@@ -3014,6 +3168,9 @@
             switchTab('dashboard');
             renderAll();
             initAuthAndRoom();
+            updateNotifStatusUI();
+            startDailyReminderScheduler();
+            setTimeout(() => checkSmartAlertsAndNotify(false), 1800);
             dismissMobileSplash();
         };
     </script>
