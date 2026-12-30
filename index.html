@@ -222,7 +222,7 @@
         </div>
         <h1 class="text-xl font-bold tracking-tight">MAN&amp;DOW Money</h1>
         <p class="text-xs text-slate-300 mt-1">คู่รักฝ่าฟันอุปสรรค • กำลังเตรียมสมุดบัญชี...</p>
-        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.6</p>
+        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.7</p>
         <div class="mt-6 w-36 h-1.5 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full w-2/3 bg-mint-400 rounded-full animate-pulse"></div>
         </div>
@@ -770,8 +770,13 @@
                 </div>
 
                 <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div class="text-xs text-slate-500">ยอดที่ต้องจ่ายรอบนี้รวม</div>
-                    <div id="payoffMinTotal" class="text-lg font-bold text-navy-900">฿0</div>
+                    <div>
+                        <div class="text-xs text-slate-500">ยอดที่ต้องจ่ายรอบนี้รวม</div>
+                        <div id="payoffMinTotal" class="text-lg font-bold text-navy-900">฿0</div>
+                    </div>
+                    <button type="button" onclick="openDailyNeedSummaryModal()" class="bg-navy-900 hover:bg-navy-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition shadow-sm">
+                        <i data-lucide="calculator" class="w-4 h-4 text-mint-400"></i> ดูสรุปยอดหาต่อวัน (รวมหนี้ระหว่างทาง)
+                    </button>
                 </div>
 
                 <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100 overflow-x-auto">
@@ -1089,7 +1094,7 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="font-bold text-navy-900 text-sm sm:text-base">เกี่ยวกับแอป &amp; เครดิตผู้พัฒนา</div>
-                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.6 • MAN &amp; DOW + Gemini</div>
+                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.7 • MAN &amp; DOW + Gemini</div>
                             </div>
                         </div>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
@@ -1134,6 +1139,36 @@
             <span class="text-[9px] font-medium truncate">ตั้งค่า</span>
         </button>
     </nav>
+
+    <!-- ================= DAILY NEED SUMMARY MODAL ================= -->
+    <div id="dailyNeedSummaryModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-xl max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-bold text-lg text-navy-900 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-5 h-5 text-mint-600"></i> สรุปยอดต้องหาเงินต่อวัน
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">คำนวณแบบสะสม รวมหนี้ตัวอื่นที่ต้องหาระหว่างทางจนถึงแต่ละวันครบกำหนด</p>
+                </div>
+                <button type="button" onclick="closeModal('dailyNeedSummaryModal')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="bg-navy-900 text-white rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-[11px] text-slate-300">ยอดที่ต้องหาต่อวันสูงสุด (Peak)</div>
+                    <div id="dailyNeedPeakAmount" class="text-2xl font-extrabold text-mint-400">฿0/วัน</div>
+                    <div id="dailyNeedPeakNote" class="text-[11px] text-slate-300 mt-0.5">ถ้าหาได้ยอดนี้ต่อวัน จะจ่ายทันทุกก้อนครับ</div>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-mint-500/20 text-mint-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div id="dailyNeedSummaryList" class="space-y-3"></div>
+        </div>
+    </div>
 
     <!-- ================= SETTINGS SUB-MODALS ================= -->
     <div id="settingsRoomModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
@@ -1338,7 +1373,7 @@
             </div>
             <div class="flex items-center justify-between">
                 <span class="text-xs text-slate-500">เวอร์ชันปัจจุบัน</span>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.6 (Latest)</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.7 (Latest)</span>
             </div>
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-1.5 text-xs">
                 <div class="font-bold text-navy-900 text-sm">เครดิตผู้พัฒนา</div>
@@ -1358,10 +1393,10 @@
             <div class="bg-green-50/70 border border-green-200 rounded-xl p-4 space-y-2 text-xs">
                 <div class="font-bold text-green-900 text-sm">มีอะไรใหม่ในอัปเดตล่าสุด (Changelog)</div>
                 <ul class="space-y-1.5 text-green-950/90 list-disc list-inside leading-relaxed">
-                    <li><b>v1.7.6:</b> แก้บัคประกาศฟังก์ชันแจ้งเตือนซ้ำที่ทำให้เข้าแอปไม่ได้ + ปิด Modal ด้วย Escape + ปุ่มรีเซ็ตข้อมูล</li>
+                    <li><b>v1.7.7:</b> เพิ่มปุ่มและหน้าต่างสรุปยอดหาเงินต่อวันแบบสะสม (รวมหนี้ระหว่างทาง) ในแท็บหนี้</li>
+                    <li><b>v1.7.6:</b> แก้บัคประกาศฟังก์ชันแจ้งเตือนซ้ำ + ปิด Modal ด้วย Escape + ปุ่มรีเซ็ตข้อมูล</li>
                     <li><b>v1.7.5:</b> แยกหมวดหมู่ในหน้าตั้งค่าให้กดเปิดเป็นหน้าต่าง Modal ของใครของมัน</li>
                     <li><b>v1.7.4:</b> เพิ่มระบบจัดการหมวดหมู่ (รายรับ &amp; รายจ่าย) เป็นข้อๆ</li>
-                    <li><b>v1.7.3:</b> โลโก้ <code>logo.png</code> บนหน้า Splash Screen และการ์ดเครดิตผู้พัฒนา</li>
                 </ul>
             </div>
         </div>
@@ -2392,6 +2427,142 @@
             return Math.max(0, Math.ceil((target - today) / 86400000));
         }
 
+        function formatThaiShortDate(dateObj) {
+            const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+            return `${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
+        }
+
+        function openDailyNeedSummaryModal() {
+            const listEl = document.getElementById('dailyNeedSummaryList');
+            const peakEl = document.getElementById('dailyNeedPeakAmount');
+            const peakNoteEl = document.getElementById('dailyNeedPeakNote');
+            if (!listEl || !peakEl || !peakNoteEl) return;
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const activeDebts = (appData.debts || [])
+                .filter(d => Number(d.remaining) > 0 && Number(d.minPay || d.remaining) > 0)
+                .map(d => {
+                    const daysLeft = getDaysUntilDue(d.dueDay);
+                    const amountDue = Math.min(Number(d.minPay || d.remaining), Number(d.remaining));
+                    const perDay = daysLeft > 0 ? Math.ceil(amountDue / daysLeft) : amountDue;
+                    return { ...d, daysLeft, amountDue, perDay };
+                })
+                .sort((a, b) => a.daysLeft - b.daysLeft);
+
+            if (activeDebts.length === 0) {
+                peakEl.innerText = '฿0/วัน';
+                peakNoteEl.innerText = 'ไม่มีรายการหนี้ที่ต้องหาเงินจ่ายในรอบนี้';
+                listEl.innerHTML = `<div class="text-center text-sm text-slate-400 py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">ยังไม่มีรายการหนี้คงค้าง</div>`;
+                openModal('dailyNeedSummaryModal');
+                return;
+            }
+
+            // ดึงจุดสิ้นสุดแต่ละช่วง (unique daysLeft)
+            const dueToday = activeDebts.filter(d => d.daysLeft === 0);
+            const futureDays = [...new Set(activeDebts.filter(d => d.daysLeft > 0).map(d => d.daysLeft))].sort((a, b) => a - b);
+
+            const periods = [];
+            let prevEndDay = 0;
+
+            futureDays.forEach((endDay, idx) => {
+                const startDayOffset = prevEndDay + 1;
+                const duration = endDay - prevEndDay;
+                const startDate = new Date(today.getTime());
+                startDate.setDate(today.getDate() + (startDayOffset - 1));
+                const endDate = new Date(today.getTime());
+                endDate.setDate(today.getDate() + (endDay - 1));
+
+                // หนี้ทุกก้อนที่ยังไม่ถึงวันครบกำหนดในข่วงนี้ จะต้องเก็บพร้อมกัน
+                const activeInPeriod = activeDebts.filter(d => d.daysLeft >= endDay);
+                const totalPerDay = activeInPeriod.reduce((sum, d) => sum + d.perDay, 0);
+                const endingItems = activeInPeriod.filter(d => d.daysLeft === endDay);
+
+                periods.push({
+                    index: idx + 1,
+                    startDayOffset,
+                    endDay,
+                    duration,
+                    startDate,
+                    endDate,
+                    activeInPeriod,
+                    totalPerDay,
+                    endingItems
+                });
+                prevEndDay = endDay;
+            });
+
+            const dueTodayTotal = dueToday.reduce((sum, d) => sum + d.amountDue, 0);
+            const maxPeriodPerDay = periods.length > 0 ? Math.max(...periods.map(p => p.totalPerDay)) : 0;
+            const peakPerDay = Math.max(dueTodayTotal, maxPeriodPerDay);
+
+            peakEl.innerText = `${formatTHB(peakPerDay)}/วัน`;
+            if (dueTodayTotal >= maxPeriodPerDay && dueToday.length > 0) {
+                peakNoteEl.innerText = `มีหนี้ครบกำหนดวันนี้รวม ${formatTHB(dueTodayTotal)} (${dueToday.map(d => d.name).join(', ')})`;
+            } else if (periods.length > 0) {
+                const firstPeak = periods.find(p => p.totalPerDay === maxPeriodPerDay);
+                peakNoteEl.innerText = `ช่วงที่หนักที่สุดคือ ${formatThaiShortDate(firstPeak.startDate)} – ${formatThaiShortDate(firstPeak.endDate)} (${firstPeak.activeInPeriod.length} ก้อนพร้อมกัน)`;
+            } else {
+                peakNoteEl.innerText = 'ถ้าหาได้ยอดนี้ต่อวัน จะจ่ายทันทุกก้อนครับ';
+            }
+
+            let html = '';
+
+            if (dueToday.length > 0) {
+                html += `
+                    <div class="rounded-xl p-4 border border-rose-300 bg-rose-50/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-rose-800 text-sm">ครบกำหนดจ่ายวันนี้!</span>
+                            <span class="text-xs font-extrabold text-rose-700">${formatTHB(dueTodayTotal)}</span>
+                        </div>
+                        <div class="space-y-1 text-xs text-rose-900">
+                            ${dueToday.map(d => `<div class="flex justify-between"><span>• ${escapeHtmlText(d.name)}</span><span class="font-semibold">${formatTHB(d.amountDue)}</span></div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += periods.map(p => {
+                const isPeak = p.totalPerDay === maxPeriodPerDay && p.totalPerDay > 0;
+                const dateRangeTxt = p.startDate.getTime() === p.endDate.getTime()
+                    ? formatThaiShortDate(p.startDate)
+                    : `${formatThaiShortDate(p.startDate)} – ${formatThaiShortDate(p.endDate)}`;
+                const endingNames = p.endingItems.map(d => `${escapeHtmlText(d.name)} (วันที่ ${d.dueDay})`).join(', ');
+                return `
+                    <div class="rounded-xl p-4 border ${isPeak ? 'border-emerald-400 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60'} space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-semibold text-slate-500">ช่วงที่ ${p.index} • วันที่ ${dateRangeTxt} (${p.duration} วัน)</div>
+                                <div class="font-bold text-navy-900 text-sm mt-0.5">
+                                    เก็บ ${p.activeInPeriod.length} ก้อนพร้อมกัน
+                                    ${isPeak ? '<span class="ml-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Peak</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-[10px] text-slate-500">รวมต่อวัน</div>
+                                <div class="text-lg font-extrabold ${isPeak ? 'text-emerald-700' : 'text-mint-700'}">${formatTHB(p.totalPerDay)}/วัน</div>
+                            </div>
+                        </div>
+                        <div class="space-y-1 pt-2 border-t border-slate-200/70 text-xs text-slate-700">
+                            ${p.activeInPeriod.map(d => `
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="truncate">• ${escapeHtmlText(d.name)} <span class="text-[10px] text-slate-400">(กำหนดวันที่ ${d.dueDay})</span></span>
+                                    <span class="font-semibold shrink-0">${formatTHB(d.perDay)}/วัน</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="text-[11px] text-slate-500 pt-1">
+                            จบช่วงนี้เมื่อถึงกำหนดจ่าย: <b class="text-navy-900">${endingNames}</b>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            listEl.innerHTML = html;
+            openModal('dailyNeedSummaryModal');
+        }
+
         function renderDebts() {
             const activeDebts = appData.debts.filter(d => d.remaining > 0);
             const totalPayDue = activeDebts.reduce((s, d) => s + Math.min(Number(d.minPay || d.remaining), Number(d.remaining)), 0);
@@ -2754,7 +2925,7 @@
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape') return;
             const modalIds = [
-                'confirmModal','quickAddModal','debtModal','payDebtModal','goalModal','budgetModal',
+                'confirmModal','dailyNeedSummaryModal','quickAddModal','debtModal','payDebtModal','goalModal','budgetModal',
                 'settingsRoomModal','settingsNamesModal','settingsCategoriesModal','settingsNotifModal','settingsBackupModal','settingsAboutModal'
             ];
             for (const id of modalIds) {
@@ -2768,6 +2939,7 @@
 
         Object.assign(window, {
             switchTab, renderAll, openQuickAddModal, openModal, closeModal, updateCategoryOptions,
+            openDailyNeedSummaryModal,
             openDebtModal, handleDebtSubmit, deleteDebt, openPayDebtModal, handlePayDebtSubmit,
             handleTxSubmit, deleteTx, renderCashflow, handleTxFilterChange, flipTxDayPage, jumpTxDayPage,
             openBudgetModal, saveBudgets, openGoalModal, handleGoalSubmit, topUpGoal, deleteGoal,
