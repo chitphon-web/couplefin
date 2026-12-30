@@ -88,7 +88,7 @@
             max-width: 100%;
         }
         .safe-header {
-            padding-top: calc(env(safe-area-inset-top) + 0.75rem);
+            padding-top: max(env(safe-area-inset-top, 0px), 2.75rem);
         }
         .safe-bottom-nav {
             padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
