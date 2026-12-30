@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MAN&DOW Money">
     <link rel="apple-touch-icon" href="logo.png">
     <link rel="icon" type="image/png" href="logo.png">
@@ -88,7 +88,8 @@
             max-width: 100%;
         }
         .safe-header {
-            padding-top: max(env(safe-area-inset-top, 0px), 2.75rem);
+            padding-top: calc(max(env(safe-area-inset-top, 0px), 56px) + 0.75rem) !important;
+            padding-bottom: 0.75rem !important;
         }
         .safe-bottom-nav {
             padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
@@ -302,7 +303,7 @@
     </aside>
 
     <!-- Mobile Header -->
-    <header class="md:hidden bg-gradient-to-r from-green-700 via-green-600 to-emerald-600 text-white px-4 py-3 safe-header flex items-center justify-between sticky top-0 z-30 shadow-lg border-b-2 border-green-300/60">
+    <header class="md:hidden bg-gradient-to-r from-green-700 via-green-600 to-emerald-600 text-white px-4 safe-header flex items-center justify-between sticky top-0 z-30 shadow-lg border-b-2 border-green-300/60">
         <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-mint-500 to-emerald-700 flex items-center justify-center text-white shrink-0 overflow-hidden">
                 <img src="logo.png" alt="MAN&DOW Money Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
