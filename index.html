@@ -201,6 +201,19 @@
         .splash-logo-float {
             animation: splashFloat 1.8s ease-in-out infinite;
         }
+        #floatingCalcWindow {
+            display: flex;
+            flex-direction: column;
+            min-width: 170px;
+            min-height: 240px;
+        }
+        #floatingCalcWindow.hidden {
+            display: none !important;
+        }
+        #calcKeypadGrid {
+            flex: 1;
+            grid-template-rows: repeat(5, minmax(0, 1fr));
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col md:flex-row">
@@ -222,7 +235,7 @@
         </div>
         <h1 class="text-xl font-bold tracking-tight">MAN&amp;DOW Money</h1>
         <p class="text-xs text-slate-300 mt-1">คู่รักฝ่าฟันอุปสรรค • กำลังเตรียมสมุดบัญชี...</p>
-        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.7</p>
+        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.8</p>
         <div class="mt-6 w-36 h-1.5 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full w-2/3 bg-mint-400 rounded-full animate-pulse"></div>
         </div>
@@ -351,7 +364,7 @@
                     <div class="space-y-0.5">
                         <div class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-green-200">
                             <i data-lucide="sparkles" class="w-3 h-3"></i>
-                            <span>เดโมธีมใหม่</span>
+                            <span>v1.7.8 • พร้อมใช้งาน</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
                             MAN&amp;DOW <span class="text-green-300">Money</span>
@@ -1094,7 +1107,7 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="font-bold text-navy-900 text-sm sm:text-base">เกี่ยวกับแอป &amp; เครดิตผู้พัฒนา</div>
-                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.7 • MAN &amp; DOW + Gemini</div>
+                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.8 • MAN &amp; DOW + Gemini</div>
                             </div>
                         </div>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
@@ -1148,11 +1161,16 @@
                     <h3 class="font-bold text-lg text-navy-900 flex items-center gap-2">
                         <i data-lucide="calculator" class="w-5 h-5 text-mint-600"></i> สรุปยอดต้องหาเงินต่อวัน
                     </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">คำนวณแบบสะสม รวมหนี้ตัวอื่นที่ต้องหาระหว่างทางจนถึงแต่ละวันครบกำหนด</p>
+                    <p id="dailyNeedModeSubtitle" class="text-xs text-slate-500 mt-0.5">บวกยอดต่อวันของหนี้ที่ต้องเก็บพร้อมกันตามช่วงวัน</p>
                 </div>
                 <button type="button" onclick="closeModal('dailyNeedSummaryModal')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+                <button type="button" id="calcModeConcurrentBtn" onclick="setDailyNeedMode('concurrent')" class="py-2 px-3 rounded-lg bg-navy-900 text-white transition">เก็บพร้อมกัน (ซ้อนทับ)</button>
+                <button type="button" id="calcModeSequentialBtn" onclick="setDailyNeedMode('sequential')" class="py-2 px-3 rounded-lg text-slate-600 hover:text-navy-900 transition">หาก้อนใกล้สุดก่อน</button>
             </div>
 
             <div class="bg-navy-900 text-white rounded-2xl p-4 flex items-center justify-between gap-3">
@@ -1373,7 +1391,7 @@
             </div>
             <div class="flex items-center justify-between">
                 <span class="text-xs text-slate-500">เวอร์ชันปัจจุบัน</span>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.7 (Latest)</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.8 (Latest)</span>
             </div>
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-1.5 text-xs">
                 <div class="font-bold text-navy-900 text-sm">เครดิตผู้พัฒนา</div>
@@ -1393,10 +1411,10 @@
             <div class="bg-green-50/70 border border-green-200 rounded-xl p-4 space-y-2 text-xs">
                 <div class="font-bold text-green-900 text-sm">มีอะไรใหม่ในอัปเดตล่าสุด (Changelog)</div>
                 <ul class="space-y-1.5 text-green-950/90 list-disc list-inside leading-relaxed">
+                    <li><b>v1.7.8:</b> เพิ่มตัวเลือกสลับวิธีคำนวณแผนหาเงินรายวัน (เก็บพร้อมกัน vs หาก้อนใกล้สุดก่อน) + เครื่องคิดเลขลากย้ายและย่อ-ขยายอิสระ</li>
                     <li><b>v1.7.7:</b> เพิ่มปุ่มและหน้าต่างสรุปยอดหาเงินต่อวันแบบสะสม (รวมหนี้ระหว่างทาง) ในแท็บหนี้</li>
                     <li><b>v1.7.6:</b> แก้บัคประกาศฟังก์ชันแจ้งเตือนซ้ำ + ปิด Modal ด้วย Escape + ปุ่มรีเซ็ตข้อมูล</li>
                     <li><b>v1.7.5:</b> แยกหมวดหมู่ในหน้าตั้งค่าให้กดเปิดเป็นหน้าต่าง Modal ของใครของมัน</li>
-                    <li><b>v1.7.4:</b> เพิ่มระบบจัดการหมวดหมู่ (รายรับ &amp; รายจ่าย) เป็นข้อๆ</li>
                 </ul>
             </div>
         </div>
@@ -1582,6 +1600,62 @@
     <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none z-50 translate-y-4">
         <i data-lucide="check-circle" class="w-4 h-4 text-mint-400"></i>
         <span id="toastMsg">บันทึกเรียบร้อย</span>
+    </div>
+
+    <!-- ================= FLOATING CALCULATOR WIDGET ================= -->
+    <button type="button" id="calcToggleBtn" title="เครื่องคิดเลข (แตะเพื่อเปิด/ปิด หรือกดค้างลากย้ายได้)" aria-label="เปิดเครื่องคิดเลข" class="fixed bottom-24 md:bottom-6 right-4 z-40 w-12 h-12 rounded-2xl bg-gradient-to-br from-navy-900 to-zinc-800 hover:from-mint-600 hover:to-emerald-600 text-mint-400 hover:text-white border-2 border-green-400/80 shadow-xl flex items-center justify-center transition active:scale-95 touch-none cursor-grab active:cursor-grabbing select-none">
+        <i data-lucide="calculator" class="w-5 h-5 pointer-events-none"></i>
+    </button>
+
+    <div id="floatingCalcWindow" style="width: 224px; height: 312px;" class="hidden fixed bottom-36 md:bottom-20 right-4 z-50 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-5rem)] bg-white rounded-2xl border-2 border-green-500 shadow-2xl overflow-hidden select-none">
+        <div id="floatingCalcHeader" class="bg-navy-900 text-white px-3 py-1.5 flex items-center justify-between cursor-move touch-none shrink-0" title="กดค้างแล้วลากเพื่อย้าย">
+            <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                <i data-lucide="grip-horizontal" class="w-3.5 h-3.5 text-slate-400"></i>
+                <span>คิดเลข</span>
+            </div>
+            <div class="flex items-center gap-1">
+                <button type="button" onclick="copyCalcResult()" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-mint-300 px-1.5 py-0.5 rounded transition" title="คัดลอกผลลัพธ์">คัดลอก</button>
+                <button type="button" onclick="toggleFloatingCalc()" class="text-slate-400 hover:text-white p-0.5 rounded" title="ปิด">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+        <div class="bg-mint-50/70 px-3 py-2 text-right border-b border-green-200 shrink-0">
+            <div id="calcExpression" class="text-[10px] text-slate-500 min-h-[0.85rem] truncate font-mono"></div>
+            <div id="calcDisplay" class="text-xl font-extrabold text-navy-900 font-mono truncate">0</div>
+        </div>
+        <div id="calcKeypadGrid" class="relative grid grid-cols-4 gap-1.5 p-2 pb-4 bg-white text-xs font-bold">
+            <button type="button" onclick="calcClear()" class="rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition active:scale-95 flex items-center justify-center">C</button>
+            <button type="button" onclick="calcBackspace()" class="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition active:scale-95 flex items-center justify-center"><i data-lucide="delete" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="calcPercent()" class="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition active:scale-95 flex items-center justify-center">%</button>
+            <button type="button" onclick="calcInput('÷')" class="rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 transition active:scale-95 flex items-center justify-center">÷</button>
+
+            <button type="button" onclick="calcInput('7')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">7</button>
+            <button type="button" onclick="calcInput('8')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">8</button>
+            <button type="button" onclick="calcInput('9')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">9</button>
+            <button type="button" onclick="calcInput('×')" class="rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 transition active:scale-95 flex items-center justify-center">×</button>
+
+            <button type="button" onclick="calcInput('4')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">4</button>
+            <button type="button" onclick="calcInput('5')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">5</button>
+            <button type="button" onclick="calcInput('6')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">6</button>
+            <button type="button" onclick="calcInput('-')" class="rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 transition active:scale-95 flex items-center justify-center">−</button>
+
+            <button type="button" onclick="calcInput('1')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">1</button>
+            <button type="button" onclick="calcInput('2')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">2</button>
+            <button type="button" onclick="calcInput('3')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">3</button>
+            <button type="button" onclick="calcInput('+')" class="rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 transition active:scale-95 flex items-center justify-center">+</button>
+
+            <button type="button" onclick="calcInput('0')" class="col-span-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">0</button>
+            <button type="button" onclick="calcInput('.')" class="rounded-lg bg-slate-50 hover:bg-slate-100 text-navy-900 transition active:scale-95 flex items-center justify-center">.</button>
+            <button type="button" onclick="calcEquals()" class="rounded-lg bg-mint-600 hover:bg-mint-700 text-white shadow-sm transition active:scale-95 flex items-center justify-center">=</button>
+
+            <!-- Resize Handle (Free Width & Height) -->
+            <div id="calcResizeHandle" title="ลากเพื่อย่อ-ขยายกว้าง/สูงอิสระ" class="absolute bottom-0.5 right-0.5 w-5 h-5 cursor-nwse-resize touch-none flex items-end justify-end p-0.5 text-slate-400 hover:text-mint-600">
+                <svg viewBox="0 0 10 10" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M9 2.5L2.5 9M9 6L6 9"/>
+                </svg>
+            </div>
+        </div>
     </div>
 
     <script type="module">
@@ -2432,7 +2506,36 @@
             return `${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
         }
 
+        let dailyNeedMode = 'concurrent';
+
+        function setDailyNeedMode(mode) {
+            dailyNeedMode = mode === 'sequential' ? 'sequential' : 'concurrent';
+            const concBtn = document.getElementById('calcModeConcurrentBtn');
+            const seqBtn = document.getElementById('calcModeSequentialBtn');
+            const subEl = document.getElementById('dailyNeedModeSubtitle');
+            if (concBtn && seqBtn) {
+                if (dailyNeedMode === 'concurrent') {
+                    concBtn.className = 'py-2 px-3 rounded-lg bg-navy-900 text-white transition';
+                    seqBtn.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-navy-900 transition';
+                } else {
+                    seqBtn.className = 'py-2 px-3 rounded-lg bg-navy-900 text-white transition';
+                    concBtn.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-navy-900 transition';
+                }
+            }
+            if (subEl) {
+                subEl.innerText = dailyNeedMode === 'concurrent'
+                    ? 'บวกยอดต่อวันของหนี้ที่ต้องเก็บพร้อมกันตามช่วงวัน'
+                    : 'โฟกัสหาก้อนที่ใกล้ครบกำหนดก่อน แล้วค่อยเริ่มก้อนถัดไป';
+            }
+            renderDailyNeedSummaryContent();
+        }
+
         function openDailyNeedSummaryModal() {
+            setDailyNeedMode(dailyNeedMode);
+            openModal('dailyNeedSummaryModal');
+        }
+
+        function renderDailyNeedSummaryContent() {
             const listEl = document.getElementById('dailyNeedSummaryList');
             const peakEl = document.getElementById('dailyNeedPeakAmount');
             const peakNoteEl = document.getElementById('dailyNeedPeakNote');
@@ -2455,60 +2558,14 @@
                 peakEl.innerText = '฿0/วัน';
                 peakNoteEl.innerText = 'ไม่มีรายการหนี้ที่ต้องหาเงินจ่ายในรอบนี้';
                 listEl.innerHTML = `<div class="text-center text-sm text-slate-400 py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">ยังไม่มีรายการหนี้คงค้าง</div>`;
-                openModal('dailyNeedSummaryModal');
                 return;
             }
 
-            // ดึงจุดสิ้นสุดแต่ละช่วง (unique daysLeft)
             const dueToday = activeDebts.filter(d => d.daysLeft === 0);
-            const futureDays = [...new Set(activeDebts.filter(d => d.daysLeft > 0).map(d => d.daysLeft))].sort((a, b) => a - b);
-
-            const periods = [];
-            let prevEndDay = 0;
-
-            futureDays.forEach((endDay, idx) => {
-                const startDayOffset = prevEndDay + 1;
-                const duration = endDay - prevEndDay;
-                const startDate = new Date(today.getTime());
-                startDate.setDate(today.getDate() + (startDayOffset - 1));
-                const endDate = new Date(today.getTime());
-                endDate.setDate(today.getDate() + (endDay - 1));
-
-                // หนี้ทุกก้อนที่ยังไม่ถึงวันครบกำหนดในข่วงนี้ จะต้องเก็บพร้อมกัน
-                const activeInPeriod = activeDebts.filter(d => d.daysLeft >= endDay);
-                const totalPerDay = activeInPeriod.reduce((sum, d) => sum + d.perDay, 0);
-                const endingItems = activeInPeriod.filter(d => d.daysLeft === endDay);
-
-                periods.push({
-                    index: idx + 1,
-                    startDayOffset,
-                    endDay,
-                    duration,
-                    startDate,
-                    endDate,
-                    activeInPeriod,
-                    totalPerDay,
-                    endingItems
-                });
-                prevEndDay = endDay;
-            });
-
+            const futureDebts = activeDebts.filter(d => d.daysLeft > 0);
             const dueTodayTotal = dueToday.reduce((sum, d) => sum + d.amountDue, 0);
-            const maxPeriodPerDay = periods.length > 0 ? Math.max(...periods.map(p => p.totalPerDay)) : 0;
-            const peakPerDay = Math.max(dueTodayTotal, maxPeriodPerDay);
-
-            peakEl.innerText = `${formatTHB(peakPerDay)}/วัน`;
-            if (dueTodayTotal >= maxPeriodPerDay && dueToday.length > 0) {
-                peakNoteEl.innerText = `มีหนี้ครบกำหนดวันนี้รวม ${formatTHB(dueTodayTotal)} (${dueToday.map(d => d.name).join(', ')})`;
-            } else if (periods.length > 0) {
-                const firstPeak = periods.find(p => p.totalPerDay === maxPeriodPerDay);
-                peakNoteEl.innerText = `ช่วงที่หนักที่สุดคือ ${formatThaiShortDate(firstPeak.startDate)} – ${formatThaiShortDate(firstPeak.endDate)} (${firstPeak.activeInPeriod.length} ก้อนพร้อมกัน)`;
-            } else {
-                peakNoteEl.innerText = 'ถ้าหาได้ยอดนี้ต่อวัน จะจ่ายทันทุกก้อนครับ';
-            }
 
             let html = '';
-
             if (dueToday.length > 0) {
                 html += `
                     <div class="rounded-xl p-4 border border-rose-300 bg-rose-50/80 space-y-2">
@@ -2523,44 +2580,111 @@
                 `;
             }
 
-            html += periods.map(p => {
-                const isPeak = p.totalPerDay === maxPeriodPerDay && p.totalPerDay > 0;
-                const dateRangeTxt = p.startDate.getTime() === p.endDate.getTime()
-                    ? formatThaiShortDate(p.startDate)
-                    : `${formatThaiShortDate(p.startDate)} – ${formatThaiShortDate(p.endDate)}`;
-                const endingNames = p.endingItems.map(d => `${escapeHtmlText(d.name)} (วันที่ ${d.dueDay})`).join(', ');
-                return `
-                    <div class="rounded-xl p-4 border ${isPeak ? 'border-emerald-400 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60'} space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="text-xs font-semibold text-slate-500">ช่วงที่ ${p.index} • วันที่ ${dateRangeTxt} (${p.duration} วัน)</div>
-                                <div class="font-bold text-navy-900 text-sm mt-0.5">
-                                    เก็บ ${p.activeInPeriod.length} ก้อนพร้อมกัน
-                                    ${isPeak ? '<span class="ml-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Peak</span>' : ''}
+            if (dailyNeedMode === 'sequential') {
+                let prevEndDay = 0;
+                const stages = futureDebts.map((d, idx) => {
+                    const startOffset = prevEndDay + 1;
+                    const duration = Math.max(1, d.daysLeft - prevEndDay);
+                    const startDate = new Date(today.getTime());
+                    startDate.setDate(today.getDate() + (startOffset - 1));
+                    const endDate = new Date(today.getTime());
+                    endDate.setDate(today.getDate() + (d.daysLeft - 1));
+                    const perDay = Math.ceil(d.amountDue / duration);
+                    prevEndDay = d.daysLeft;
+                    return { index: idx + 1, debt: d, duration, startDate, endDate, perDay };
+                });
+                const maxSeqPerDay = stages.length > 0 ? Math.max(...stages.map(s => s.perDay)) : 0;
+                const peakPerDay = Math.max(dueTodayTotal, maxSeqPerDay);
+                peakEl.innerText = `${formatTHB(peakPerDay)}/วัน`;
+                peakNoteEl.innerText = stages.length > 0 ? `แบบแยกก้อน: ยอดต่อวันสูงสุด ${formatTHB(maxSeqPerDay)}/วัน` : 'จ่ายวันนี้';
+
+                html += stages.map(s => {
+                    const rangeTxt = s.startDate.getTime() === s.endDate.getTime()
+                        ? formatThaiShortDate(s.startDate)
+                        : `${formatThaiShortDate(s.startDate)} – ${formatThaiShortDate(s.endDate)}`;
+                    return `
+                        <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/60 space-y-1.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-500">ก้อนที่ ${s.index} • ${rangeTxt} (${s.duration} วัน)</div>
+                                    <div class="font-bold text-navy-900 text-sm">${escapeHtmlText(s.debt.name)} <span class="text-xs font-normal text-slate-500">(${formatTHB(s.debt.amountDue)})</span></div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-base font-extrabold text-mint-700">${formatTHB(s.perDay)}/วัน</div>
                                 </div>
                             </div>
-                            <div class="text-right shrink-0">
-                                <div class="text-[10px] text-slate-500">รวมต่อวัน</div>
-                                <div class="text-lg font-extrabold ${isPeak ? 'text-emerald-700' : 'text-mint-700'}">${formatTHB(p.totalPerDay)}/วัน</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                const futureDays = [...new Set(futureDebts.map(d => d.daysLeft))].sort((a, b) => a - b);
+                const periods = [];
+                let prevEndDay = 0;
+
+                futureDays.forEach((endDay, idx) => {
+                    const startDayOffset = prevEndDay + 1;
+                    const duration = endDay - prevEndDay;
+                    const startDate = new Date(today.getTime());
+                    startDate.setDate(today.getDate() + (startDayOffset - 1));
+                    const endDate = new Date(today.getTime());
+                    endDate.setDate(today.getDate() + (endDay - 1));
+
+                    const activeInPeriod = activeDebts.filter(d => d.daysLeft >= endDay);
+                    const totalPerDay = activeInPeriod.reduce((sum, d) => sum + d.perDay, 0);
+                    const endingItems = activeInPeriod.filter(d => d.daysLeft === endDay);
+
+                    periods.push({ index: idx + 1, duration, startDate, endDate, activeInPeriod, totalPerDay, endingItems });
+                    prevEndDay = endDay;
+                });
+
+                const maxPeriodPerDay = periods.length > 0 ? Math.max(...periods.map(p => p.totalPerDay)) : 0;
+                const peakPerDay = Math.max(dueTodayTotal, maxPeriodPerDay);
+                peakEl.innerText = `${formatTHB(peakPerDay)}/วัน`;
+                if (dueTodayTotal >= maxPeriodPerDay && dueToday.length > 0) {
+                    peakNoteEl.innerText = `มีหนี้ครบกำหนดวันนี้รวม ${formatTHB(dueTodayTotal)}`;
+                } else if (periods.length > 0) {
+                    const firstPeak = periods.find(p => p.totalPerDay === maxPeriodPerDay);
+                    peakNoteEl.innerText = `ช่วงที่หนักที่สุดคือ ${formatThaiShortDate(firstPeak.startDate)} – ${formatThaiShortDate(firstPeak.endDate)} (${firstPeak.activeInPeriod.length} ก้อนพร้อมกัน)`;
+                }
+
+                html += periods.map(p => {
+                    const isPeak = p.totalPerDay === maxPeriodPerDay && p.totalPerDay > 0;
+                    const dateRangeTxt = p.startDate.getTime() === p.endDate.getTime()
+                        ? formatThaiShortDate(p.startDate)
+                        : `${formatThaiShortDate(p.startDate)} – ${formatThaiShortDate(p.endDate)}`;
+                    const endingNames = p.endingItems.map(d => `${escapeHtmlText(d.name)} (วันที่ ${d.dueDay})`).join(', ');
+                    return `
+                        <div class="rounded-xl p-4 border ${isPeak ? 'border-emerald-400 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60'} space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-500">ช่วงที่ ${p.index} • วันที่ ${dateRangeTxt} (${p.duration} วัน)</div>
+                                    <div class="font-bold text-navy-900 text-sm mt-0.5">
+                                        เก็บ ${p.activeInPeriod.length} ก้อนพร้อมกัน
+                                        ${isPeak ? '<span class="ml-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Peak</span>' : ''}
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-[10px] text-slate-500">รวมต่อวัน</div>
+                                    <div class="text-lg font-extrabold ${isPeak ? 'text-emerald-700' : 'text-mint-700'}">${formatTHB(p.totalPerDay)}/วัน</div>
+                                </div>
+                            </div>
+                            <div class="space-y-1 pt-2 border-t border-slate-200/70 text-xs text-slate-700">
+                                ${p.activeInPeriod.map(d => `
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="truncate">• ${escapeHtmlText(d.name)} <span class="text-[10px] text-slate-400">(กำหนดวันที่ ${d.dueDay})</span></span>
+                                        <span class="font-semibold shrink-0">${formatTHB(d.perDay)}/วัน</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="text-[11px] text-slate-500 pt-1">
+                                จบช่วงนี้เมื่อถึงกำหนดจ่าย: <b class="text-navy-900">${endingNames}</b>
                             </div>
                         </div>
-                        <div class="space-y-1 pt-2 border-t border-slate-200/70 text-xs text-slate-700">
-                            ${p.activeInPeriod.map(d => `
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="truncate">• ${escapeHtmlText(d.name)} <span class="text-[10px] text-slate-400">(กำหนดวันที่ ${d.dueDay})</span></span>
-                                    <span class="font-semibold shrink-0">${formatTHB(d.perDay)}/วัน</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                        <div class="text-[11px] text-slate-500 pt-1">
-                            จบช่วงนี้เมื่อถึงกำหนดจ่าย: <b class="text-navy-900">${endingNames}</b>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            }
 
             listEl.innerHTML = html;
-            openModal('dailyNeedSummaryModal');
         }
 
         function renderDebts() {
@@ -2932,14 +3056,312 @@
                 const el = document.getElementById(id);
                 if (el && !el.classList.contains('hidden')) {
                     closeModal(id);
-                    break;
+                    return;
                 }
+            }
+            const calcWin = document.getElementById('floatingCalcWindow');
+            if (calcWin && !calcWin.classList.contains('hidden')) {
+                calcWin.classList.add('hidden');
             }
         });
 
+        // ================= FLOATING CALCULATOR LOGIC =================
+        let calcRaw = '';
+        let calcJustEvaluated = false;
+
+        function updateCalcUI() {
+            const disp = document.getElementById('calcDisplay');
+            if (disp) disp.innerText = calcRaw || '0';
+        }
+
+        function toggleFloatingCalc() {
+            const win = document.getElementById('floatingCalcWindow');
+            if (!win) return;
+            win.classList.toggle('hidden');
+            initFloatingCalcDrag();
+            initFloatingCalcResize();
+            safeCreateIcons();
+        }
+
+        let calcBtnDragInitialized = false;
+        function initFloatingCalcButtonDrag() {
+            if (calcBtnDragInitialized) return;
+            const btn = document.getElementById('calcToggleBtn');
+            if (!btn) return;
+
+            let isDragging = false;
+            let moved = false;
+            let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            const onStart = (clientX, clientY) => {
+                isDragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = clientX;
+                startY = clientY;
+                origLeft = rect.left;
+                origTop = rect.top;
+            };
+
+            const onMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                const dx = clientX - startX;
+                const dy = clientY - startY;
+                if (Math.hypot(dx, dy) > 6) {
+                    moved = true;
+                    btn.style.right = 'auto';
+                    btn.style.bottom = 'auto';
+                    const maxLeft = Math.max(0, window.innerWidth - btn.offsetWidth);
+                    const maxTop = Math.max(0, window.innerHeight - btn.offsetHeight);
+                    btn.style.left = Math.min(maxLeft, Math.max(0, origLeft + dx)) + 'px';
+                    btn.style.top = Math.min(maxTop, Math.max(0, origTop + dy)) + 'px';
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                if (!moved) {
+                    toggleFloatingCalc();
+                }
+            };
+
+            btn.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                onStart(e.clientX, e.clientY);
+            });
+            document.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+            document.addEventListener('mouseup', onEnd);
+
+            btn.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                e.preventDefault();
+                onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            document.addEventListener('touchend', onEnd);
+
+            calcBtnDragInitialized = true;
+        }
+
+        let calcDragInitialized = false;
+        function initFloatingCalcDrag() {
+            if (calcDragInitialized) return;
+            const win = document.getElementById('floatingCalcWindow');
+            const header = document.getElementById('floatingCalcHeader');
+            if (!win || !header) return;
+
+            let isDragging = false;
+            let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            const onStart = (clientX, clientY, target) => {
+                if (target && target.closest('button')) return;
+                isDragging = true;
+                const rect = win.getBoundingClientRect();
+                win.style.left = rect.left + 'px';
+                win.style.top = rect.top + 'px';
+                win.style.right = 'auto';
+                win.style.bottom = 'auto';
+                startX = clientX;
+                startY = clientY;
+                origLeft = rect.left;
+                origTop = rect.top;
+            };
+
+            const onMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                const maxLeft = Math.max(0, window.innerWidth - win.offsetWidth);
+                const maxTop = Math.max(0, window.innerHeight - win.offsetHeight);
+                const nextLeft = Math.min(maxLeft, Math.max(0, origLeft + (clientX - startX)));
+                const nextTop = Math.min(maxTop, Math.max(0, origTop + (clientY - startY)));
+                win.style.left = nextLeft + 'px';
+                win.style.top = nextTop + 'px';
+            };
+
+            const onEnd = () => { isDragging = false; };
+
+            header.addEventListener('mousedown', (e) => {
+                onStart(e.clientX, e.clientY, e.target);
+            });
+            document.addEventListener('mousemove', (e) => {
+                onMove(e.clientX, e.clientY);
+            });
+            document.addEventListener('mouseup', onEnd);
+
+            header.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+            }, { passive: true });
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                e.preventDefault();
+                onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            document.addEventListener('touchend', onEnd);
+
+            calcDragInitialized = true;
+        }
+
+        let calcResizeInitialized = false;
+        function initFloatingCalcResize() {
+            if (calcResizeInitialized) return;
+            const win = document.getElementById('floatingCalcWindow');
+            const handle = document.getElementById('calcResizeHandle');
+            if (!win || !handle) return;
+
+            let isResizing = false;
+            let startX = 0, startY = 0, startWidth = 224, startHeight = 312, origLeft = 0, origTop = 0;
+
+            const onStart = (clientX, clientY) => {
+                isResizing = true;
+                const rect = win.getBoundingClientRect();
+                win.style.left = rect.left + 'px';
+                win.style.top = rect.top + 'px';
+                win.style.right = 'auto';
+                win.style.bottom = 'auto';
+                startX = clientX;
+                startY = clientY;
+                startWidth = rect.width;
+                startHeight = rect.height;
+                origLeft = rect.left;
+                origTop = rect.top;
+            };
+
+            const onMove = (clientX, clientY) => {
+                if (!isResizing) return;
+                const maxAllowedW = Math.max(170, window.innerWidth - origLeft - 8);
+                const maxAllowedH = Math.max(240, window.innerHeight - origTop - 8);
+                const nextWidth = Math.min(maxAllowedW, Math.max(170, startWidth + (clientX - startX)));
+                const nextHeight = Math.min(maxAllowedH, Math.max(240, startHeight + (clientY - startY)));
+                win.style.width = nextWidth + 'px';
+                win.style.height = nextHeight + 'px';
+            };
+
+            const onEnd = () => { isResizing = false; };
+
+            handle.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onStart(e.clientX, e.clientY);
+            });
+            document.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+            document.addEventListener('mouseup', onEnd);
+
+            handle.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                e.stopPropagation();
+                onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            document.addEventListener('touchmove', (e) => {
+                if (!isResizing || e.touches.length !== 1) return;
+                e.preventDefault();
+                onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            document.addEventListener('touchend', onEnd);
+
+            calcResizeInitialized = true;
+        }
+
+        function calcInput(val) {
+            const ops = ['+', '-', '×', '÷'];
+            if (ops.includes(val)) {
+                calcJustEvaluated = false;
+                if (!calcRaw) {
+                    if (val === '-') calcRaw = '-';
+                    updateCalcUI();
+                    return;
+                }
+                const last = calcRaw.slice(-1);
+                if (ops.includes(last)) {
+                    calcRaw = calcRaw.slice(0, -1) + val;
+                } else {
+                    calcRaw += val;
+                }
+            } else {
+                if (calcJustEvaluated) {
+                    calcRaw = '';
+                    calcJustEvaluated = false;
+                    const exprEl = document.getElementById('calcExpression');
+                    if (exprEl) exprEl.innerText = '';
+                }
+                if (val === '.') {
+                    const parts = calcRaw.split(/[+\-×÷]/);
+                    if (parts[parts.length - 1].includes('.')) return;
+                    if (parts[parts.length - 1] === '') calcRaw += '0';
+                }
+                calcRaw += val;
+            }
+            updateCalcUI();
+        }
+
+        function calcClear() {
+            calcRaw = '';
+            calcJustEvaluated = false;
+            const exprEl = document.getElementById('calcExpression');
+            if (exprEl) exprEl.innerText = '';
+            updateCalcUI();
+        }
+
+        function calcBackspace() {
+            if (calcJustEvaluated) {
+                calcClear();
+                return;
+            }
+            calcRaw = calcRaw.slice(0, -1);
+            updateCalcUI();
+        }
+
+        function calcPercent() {
+            if (!calcRaw) return;
+            try {
+                const normalized = calcRaw.replace(/×/g, '*').replace(/÷/g, '/');
+                if (/[^0-9+\-*/.()]/.test(normalized)) return;
+                const result = Function('"use strict"; return (' + normalized + ')')();
+                if (typeof result === 'number' && isFinite(result)) {
+                    calcRaw = String(Math.round((result / 100) * 1000000) / 1000000);
+                    updateCalcUI();
+                }
+            } catch (e) {}
+        }
+
+        function calcEquals() {
+            if (!calcRaw) return;
+            const exprEl = document.getElementById('calcExpression');
+            try {
+                const normalized = calcRaw.replace(/×/g, '*').replace(/÷/g, '/');
+                if (/[^0-9+\-*/.()]/.test(normalized)) return;
+                const result = Function('"use strict"; return (' + normalized + ')')();
+                if (typeof result !== 'number' || !isFinite(result)) {
+                    if (exprEl) exprEl.innerText = calcRaw + ' =';
+                    calcRaw = '';
+                    const disp = document.getElementById('calcDisplay');
+                    if (disp) disp.innerText = 'Error';
+                    calcJustEvaluated = true;
+                    return;
+                }
+                if (exprEl) exprEl.innerText = calcRaw + ' =';
+                calcRaw = String(Math.round(result * 1000000) / 1000000);
+                calcJustEvaluated = true;
+                updateCalcUI();
+            } catch (e) {
+                showToast('สมการไม่ถูกต้อง');
+            }
+        }
+
+        function copyCalcResult() {
+            const disp = document.getElementById('calcDisplay');
+            if (!disp) return;
+            const text = disp.innerText.trim();
+            if (!text || text === 'Error') return;
+            copyTextFallback(text, `คัดลอกผลลัพธ์ ${text} แล้ว`);
+        }
+
         Object.assign(window, {
             switchTab, renderAll, openQuickAddModal, openModal, closeModal, updateCategoryOptions,
-            openDailyNeedSummaryModal,
+            openDailyNeedSummaryModal, setDailyNeedMode,
             openDebtModal, handleDebtSubmit, deleteDebt, openPayDebtModal, handlePayDebtSubmit,
             handleTxSubmit, deleteTx, renderCashflow, handleTxFilterChange, flipTxDayPage, jumpTxDayPage,
             openBudgetModal, saveBudgets, openGoalModal, handleGoalSubmit, topUpGoal, deleteGoal,
@@ -2947,7 +3369,8 @@
             createNewRoom, handleJoinRoom, copyRoomCode, copyShareLink, rotateQuote, openDailyFoodBudgetPrompt,
             handleManWorkSubmit, deleteManWorkLog, renderManWork, handleDowWorkSubmit, deleteDowWorkLog, renderDowWork, toggleDowCashflowHint,
             handleMemoSubmit, editMemo, deleteMemo, resetMemoForm, renderMemos, handleAddCategory, deleteCategory, renderCategorySettings,
-            openNotificationSettingsModal, requestAppNotificationPermission, sendTestNotification, forceDismissSplash
+            openNotificationSettingsModal, requestAppNotificationPermission, sendTestNotification, forceDismissSplash,
+            toggleFloatingCalc, calcInput, calcClear, calcBackspace, calcPercent, calcEquals, copyCalcResult
         });
 
         function bootApp() {
@@ -2963,6 +3386,7 @@
                 initAuthAndRoom();
                 updateNotifStatusUI();
                 startDailyReminderScheduler();
+                initFloatingCalcButtonDrag();
             } catch (err) {
                 console.error('Boot error:', err);
                 renderAll();
