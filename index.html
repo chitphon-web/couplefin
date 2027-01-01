@@ -235,7 +235,7 @@
         </div>
         <h1 class="text-xl font-bold tracking-tight">MAN&amp;DOW Money</h1>
         <p class="text-xs text-slate-300 mt-1">คู่รักฝ่าฟันอุปสรรค • กำลังเตรียมสมุดบัญชี...</p>
-        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.8</p>
+        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.9</p>
         <div class="mt-6 w-36 h-1.5 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full w-2/3 bg-mint-400 rounded-full animate-pulse"></div>
         </div>
@@ -294,6 +294,12 @@
         </nav>
 
         <div class="p-4 border-t border-slate-800 space-y-2">
+            <div class="bg-emerald-900/50 border border-emerald-500/40 rounded-xl p-3 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-emerald-200 font-medium flex items-center gap-1.5">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-mint-400"></i> เหลือกองกลาง
+                </span>
+                <span id="sidebarPoolBalance" class="font-bold text-sm text-mint-400 font-mono">฿0</span>
+            </div>
             <div class="bg-slate-800/60 border border-slate-700/80 rounded-xl p-3 text-xs text-slate-200 space-y-1.5">
                 <div class="flex items-center justify-between gap-2 text-[10px] text-mint-300 font-medium">
                     <span class="flex items-center gap-1">
@@ -339,9 +345,15 @@
                 </span>
             </div>
         </div>
-        <button onclick="openQuickAddModal()" class="bg-mint-500 hover:bg-mint-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i> จดด่วน
-        </button>
+        <div class="flex items-center gap-2">
+            <button type="button" onclick="switchTab('dashboard')" class="bg-white/15 hover:bg-white/25 border border-green-200/40 rounded-xl px-2.5 py-1 text-right transition" title="ยอดเงินเหลือกองกลางทั้งหมด">
+                <span class="block text-[9px] text-green-100 leading-none">กองกลาง</span>
+                <span id="mobilePoolBalance" class="font-bold text-xs text-white leading-tight font-mono">฿0</span>
+            </button>
+            <button onclick="openQuickAddModal()" class="bg-mint-500 hover:bg-mint-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-4 h-4"></i> จดด่วน
+            </button>
+        </div>
     </header>
 
     <!-- Main Content -->
@@ -364,7 +376,7 @@
                     <div class="space-y-0.5">
                         <div class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-green-200">
                             <i data-lucide="sparkles" class="w-3 h-3"></i>
-                            <span>v1.7.8 • พร้อมใช้งาน</span>
+                            <span>v1.7.9 • พร้อมใช้งาน</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
                             MAN&amp;DOW <span class="text-green-300">Money</span>
@@ -421,7 +433,7 @@
                             <span id="dashIncomePartner">แฟน: ฿0</span>
                         </div>
                         <div id="dashPoolBreakdown" class="mt-1.5 text-[11px] text-zinc-500">
-                            รายรับรวม ฿0 − รายจ่าย ฿0 − จ่ายหนี้ ฿0
+                            สะสมทั้งหมด • รายรับรวม ฿0 − รายจ่าย ฿0 − จ่ายหนี้ ฿0
                         </div>
                     </div>
 
@@ -1107,7 +1119,7 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="font-bold text-navy-900 text-sm sm:text-base">เกี่ยวกับแอป &amp; เครดิตผู้พัฒนา</div>
-                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.8 • MAN &amp; DOW + Gemini</div>
+                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.9 • MAN &amp; DOW + Gemini</div>
                             </div>
                         </div>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
@@ -1391,7 +1403,7 @@
             </div>
             <div class="flex items-center justify-between">
                 <span class="text-xs text-slate-500">เวอร์ชันปัจจุบัน</span>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.8 (Latest)</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.9 (Latest)</span>
             </div>
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-1.5 text-xs">
                 <div class="font-bold text-navy-900 text-sm">เครดิตผู้พัฒนา</div>
@@ -1411,10 +1423,10 @@
             <div class="bg-green-50/70 border border-green-200 rounded-xl p-4 space-y-2 text-xs">
                 <div class="font-bold text-green-900 text-sm">มีอะไรใหม่ในอัปเดตล่าสุด (Changelog)</div>
                 <ul class="space-y-1.5 text-green-950/90 list-disc list-inside leading-relaxed">
+                    <li><b>v1.7.9:</b> การ์ดสีเขียว "เงินในกระเป๋ากองกลาง" แสดงยอดเงินคงเหลือสะสมทั้งหมด (ทุกวัน ทุกเดือน) ไม่รีเซ็ตเมื่อเปลี่ยนเดือน</li>
                     <li><b>v1.7.8:</b> เพิ่มตัวเลือกสลับวิธีคำนวณแผนหาเงินรายวัน (เก็บพร้อมกัน vs หาก้อนใกล้สุดก่อน) + เครื่องคิดเลขลากย้ายและย่อ-ขยายอิสระ</li>
                     <li><b>v1.7.7:</b> เพิ่มปุ่มและหน้าต่างสรุปยอดหาเงินต่อวันแบบสะสม (รวมหนี้ระหว่างทาง) ในแท็บหนี้</li>
                     <li><b>v1.7.6:</b> แก้บัคประกาศฟังก์ชันแจ้งเตือนซ้ำ + ปิด Modal ด้วย Escape + ปุ่มรีเซ็ตข้อมูล</li>
-                    <li><b>v1.7.5:</b> แยกหมวดหมู่ในหน้าตั้งค่าให้กดเปิดเป็นหน้าต่าง Modal ของใครของมัน</li>
                 </ul>
             </div>
         </div>
@@ -1745,6 +1757,7 @@
         }
 
         const ROOM_PARAM_KEY = 'room';
+        const SAVED_ROOM_STORAGE_KEY = 'couplefin_saved_room';
         const COUPLE_QUOTES = [
             'อยากได้ ≠ จำเป็น ถ้าไม่มีพรุ่งนี้แล้วชีวิตไม่สะดุด ก็ปล่อยผ่านได้',
             'เงินเดือนออกคือรอบรับผิดชอบ ไม่ใช่ใบเบิกทางให้ใช้แบบไม่คิดหน้าคิดหลัง',
@@ -1924,7 +1937,15 @@
                 const uidEl = document.getElementById('currentUserIdDisplay');
                 if (uidEl) uidEl.innerText = currentUser.uid;
                 const paramRoom = new URLSearchParams(window.location.search).get(ROOM_PARAM_KEY);
-                const initialRoom = (paramRoom && paramRoom.trim().length >= 4) ? paramRoom.trim().toUpperCase() : generateRoomCode();
+                let savedRoom = null;
+                try {
+                    savedRoom = localStorage.getItem(SAVED_ROOM_STORAGE_KEY);
+                } catch (e) {}
+                const initialRoom = (paramRoom && paramRoom.trim().length >= 4)
+                    ? paramRoom.trim().toUpperCase()
+                    : (savedRoom && savedRoom.trim().length >= 4)
+                        ? savedRoom.trim().toUpperCase()
+                        : generateRoomCode();
                 connectToRoom(initialRoom, false);
             } catch (err) {
                 console.error('Auth error:', err);
@@ -1939,6 +1960,9 @@
             if (!cleanCode) return;
             if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
             currentRoomCode = cleanCode;
+            try {
+                localStorage.setItem(SAVED_ROOM_STORAGE_KEY, cleanCode);
+            } catch (e) {}
             try {
                 const newUrl = new URL(window.location.href);
                 newUrl.searchParams.set(ROOM_PARAM_KEY, cleanCode);
@@ -2386,7 +2410,7 @@
             setText('currentMonthLabel', monthText);
             setText('overviewMonthLabel', `${monthText} • สัดส่วนการใช้จ่าย งบประมาณ และความคืบหน้าการปลดหนี้`);
             const monthTxs = appData.transactions.filter(t => (t.date || '').startsWith(selectedMonth));
-            const { incMe, incPartner, totalInc } = computeCashflowIncomeForMonth(selectedMonth, monthTxs);
+            const { totalInc } = computeCashflowIncomeForMonth(selectedMonth, monthTxs);
             let monthDailyExp = 0, monthDebtPaid = 0, todayDailyExp = 0, needs = 0, wants = 0, saveDebt = 0;
             const expByCat = {};
             monthTxs.forEach(t => {
@@ -2400,16 +2424,45 @@
                     else wants += amt;
                 }
             });
-            setText('dashTotalIncome', formatTHB(totalInc));
-            setText('dashIncomeMe', `${appData.settings.myName}: ${formatTHB(incMe)}`);
-            setText('dashIncomePartner', `${appData.settings.partnerName}: ${formatTHB(incPartner)}`);
-            const poolBalance = totalInc - monthDailyExp - monthDebtPaid;
-            setText('dashTotalIncome', formatTHB(poolBalance));
-            setText('dashPoolBreakdown', `รายรับรวม ${formatTHB(totalInc)} − รายจ่าย ${formatTHB(monthDailyExp)} − จ่ายหนี้ ${formatTHB(monthDebtPaid)}`);
+
+            // คำนวณยอดเงินเหลือกองกลางสะสมทั้งหมด (ทุกวัน ทุกเดือน) เพื่อให้ช่องสีเขียวแสดงยอดตลอดเวลา
+            let allTimeIncome = 0;
+            let allTimeIncMe = 0;
+            let allTimeIncPartner = 0;
+            let allTimeDailyExp = 0;
+            let allTimeDebtPaid = 0;
+            (appData.transactions || []).forEach(t => {
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'income' && isAllowedCashflowIncomeTx(t)) {
+                    allTimeIncome += amt;
+                    if (t.owner === 'me') allTimeIncMe += amt;
+                    else if (t.owner === 'partner') allTimeIncPartner += amt;
+                } else if (t.type !== 'income') {
+                    if (t.category === 'จ่ายหนี้') allTimeDebtPaid += amt;
+                    else allTimeDailyExp += amt;
+                }
+            });
+            const allTimePoolBalance = allTimeIncome - allTimeDailyExp - allTimeDebtPaid;
+
+            setText('dashTotalIncome', formatTHB(allTimePoolBalance));
+            setText('dashIncomeMe', `${appData.settings.myName}: ${formatTHB(allTimeIncMe)}`);
+            setText('dashIncomePartner', `${appData.settings.partnerName}: ${formatTHB(allTimeIncPartner)}`);
+            setText('dashPoolBreakdown', `สะสมทั้งหมด • รายรับรวม ${formatTHB(allTimeIncome)} − รายจ่าย ${formatTHB(allTimeDailyExp)} − จ่ายหนี้ ${formatTHB(allTimeDebtPaid)}`);
             setText('dashMonthDailyExpense', formatTHB(monthDailyExp));
             setText('dashMonthDebtPaidSub', `จ่ายหนี้แยกไว้: ${formatTHB(monthDebtPaid)}`);
             setText('dashTotalExpense', formatTHB(todayDailyExp));
             setText('dashExpenseSub', todayDailyExp > 0 ? `วันที่ ${todayStr} • ไม่รวมจ่ายหนี้` : 'วันนี้ยังไม่มีรายจ่าย');
+
+            const mobilePoolEl = document.getElementById('mobilePoolBalance');
+            if (mobilePoolEl) {
+                mobilePoolEl.innerText = formatTHB(allTimePoolBalance);
+                mobilePoolEl.className = `font-bold text-xs leading-tight font-mono ${allTimePoolBalance < 0 ? 'text-rose-200' : 'text-white'}`;
+            }
+            const sidebarPoolEl = document.getElementById('sidebarPoolBalance');
+            if (sidebarPoolEl) {
+                sidebarPoolEl.innerText = formatTHB(allTimePoolBalance);
+                sidebarPoolEl.className = `font-bold text-sm font-mono ${allTimePoolBalance < 0 ? 'text-rose-400' : 'text-mint-400'}`;
+            }
 
             const manMonth = (appData.manWorkLogs || []).filter(l => (l.date || '').startsWith(selectedMonth));
             const manSal = manMonth.filter(l => l.stream === 'salary').reduce((s, l) => s + (Number(l.amount) || 0), 0);
