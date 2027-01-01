@@ -235,7 +235,7 @@
         </div>
         <h1 class="text-xl font-bold tracking-tight">MAN&amp;DOW Money</h1>
         <p class="text-xs text-slate-300 mt-1">คู่รักฝ่าฟันอุปสรรค • กำลังเตรียมสมุดบัญชี...</p>
-        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.7.9</p>
+        <p class="text-[10px] text-mint-400/90 font-mono mt-1.5">v1.8.0</p>
         <div class="mt-6 w-36 h-1.5 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full w-2/3 bg-mint-400 rounded-full animate-pulse"></div>
         </div>
@@ -376,7 +376,7 @@
                     <div class="space-y-0.5">
                         <div class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-green-200">
                             <i data-lucide="sparkles" class="w-3 h-3"></i>
-                            <span>v1.7.9 • พร้อมใช้งาน</span>
+                            <span>v1.8.0 • พร้อมใช้งาน</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
                             MAN&amp;DOW <span class="text-green-300">Money</span>
@@ -1119,7 +1119,7 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="font-bold text-navy-900 text-sm sm:text-base">เกี่ยวกับแอป &amp; เครดิตผู้พัฒนา</div>
-                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.7.9 • MAN &amp; DOW + Gemini</div>
+                                <div class="text-xs text-slate-500 truncate mt-0.5">Version 1.8.0 • MAN &amp; DOW + Gemini</div>
                             </div>
                         </div>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
@@ -1403,7 +1403,7 @@
             </div>
             <div class="flex items-center justify-between">
                 <span class="text-xs text-slate-500">เวอร์ชันปัจจุบัน</span>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.7.9 (Latest)</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-green-100 text-green-800">Version 1.8.0 (Latest)</span>
             </div>
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-1.5 text-xs">
                 <div class="font-bold text-navy-900 text-sm">เครดิตผู้พัฒนา</div>
@@ -1423,10 +1423,10 @@
             <div class="bg-green-50/70 border border-green-200 rounded-xl p-4 space-y-2 text-xs">
                 <div class="font-bold text-green-900 text-sm">มีอะไรใหม่ในอัปเดตล่าสุด (Changelog)</div>
                 <ul class="space-y-1.5 text-green-950/90 list-disc list-inside leading-relaxed">
+                    <li><b>v1.8.0:</b> แก้ปัญหา iPhone/PWA ไม่จำห้องเดิมเวลาปัดแอปปิด โดยบันทึกห้องไว้ 3 ชั้นพร้อมกัน (localStorage + Cookie + Firestore) และให้ความสำคัญกับห้องที่เคยเข้าร่วมล่าสุดก่อน URL เก่า</li>
                     <li><b>v1.7.9:</b> การ์ดสีเขียว "เงินในกระเป๋ากองกลาง" แสดงยอดเงินคงเหลือสะสมทั้งหมด (ทุกวัน ทุกเดือน) ไม่รีเซ็ตเมื่อเปลี่ยนเดือน</li>
                     <li><b>v1.7.8:</b> เพิ่มตัวเลือกสลับวิธีคำนวณแผนหาเงินรายวัน (เก็บพร้อมกัน vs หาก้อนใกล้สุดก่อน) + เครื่องคิดเลขลากย้ายและย่อ-ขยายอิสระ</li>
                     <li><b>v1.7.7:</b> เพิ่มปุ่มและหน้าต่างสรุปยอดหาเงินต่อวันแบบสะสม (รวมหนี้ระหว่างทาง) ในแท็บหนี้</li>
-                    <li><b>v1.7.6:</b> แก้บัคประกาศฟังก์ชันแจ้งเตือนซ้ำ + ปิด Modal ด้วย Escape + ปุ่มรีเซ็ตข้อมูล</li>
                 </ul>
             </div>
         </div>
@@ -1673,7 +1673,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'couplefin-app';
         const defaultFirebaseConfig = {
@@ -1758,6 +1758,29 @@
 
         const ROOM_PARAM_KEY = 'room';
         const SAVED_ROOM_STORAGE_KEY = 'couplefin_saved_room';
+
+        function readCookieRoom() {
+            try {
+                const match = document.cookie.match(/(?:^|;\s*)couplefin_saved_room=([^;]+)/);
+                return match ? decodeURIComponent(match[1]).trim().toUpperCase() : null;
+            } catch (e) { return null; }
+        }
+
+        function persistRoomEverywhere(code) {
+            const clean = String(code || '').trim().toUpperCase();
+            if (clean.length < 4) return;
+            try { localStorage.setItem(SAVED_ROOM_STORAGE_KEY, clean); } catch (e) {}
+            try {
+                document.cookie = `${SAVED_ROOM_STORAGE_KEY}=${encodeURIComponent(clean)}; max-age=315360000; path=/; SameSite=Lax`;
+            } catch (e) {}
+            if (currentUser && db) {
+                try {
+                    const userPrefRef = doc(db, 'artifacts', appId, 'public', 'data', 'couplefin_user_rooms', currentUser.uid);
+                    setDoc(userPrefRef, { roomCode: clean, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+                } catch (e) {}
+            }
+        }
+
         const COUPLE_QUOTES = [
             'อยากได้ ≠ จำเป็น ถ้าไม่มีพรุ่งนี้แล้วชีวิตไม่สะดุด ก็ปล่อยผ่านได้',
             'เงินเดือนออกคือรอบรับผิดชอบ ไม่ใช่ใบเบิกทางให้ใช้แบบไม่คิดหน้าคิดหลัง',
@@ -1936,15 +1959,31 @@
                 }
                 const uidEl = document.getElementById('currentUserIdDisplay');
                 if (uidEl) uidEl.innerText = currentUser.uid;
-                const paramRoom = new URLSearchParams(window.location.search).get(ROOM_PARAM_KEY);
+
+                // 1) เช็กจาก localStorage
                 let savedRoom = null;
-                try {
-                    savedRoom = localStorage.getItem(SAVED_ROOM_STORAGE_KEY);
-                } catch (e) {}
-                const initialRoom = (paramRoom && paramRoom.trim().length >= 4)
-                    ? paramRoom.trim().toUpperCase()
-                    : (savedRoom && savedRoom.trim().length >= 4)
-                        ? savedRoom.trim().toUpperCase()
+                try { savedRoom = localStorage.getItem(SAVED_ROOM_STORAGE_KEY); } catch (e) {}
+                // 2) เช็กจาก Cookie สำรอง (กรณี iOS ล้าง localStorage)
+                if (!savedRoom || savedRoom.trim().length < 4) {
+                    savedRoom = readCookieRoom();
+                }
+                // 3) เช็กจาก Firestore ที่ผูกกับ UID ของเครื่องนี้
+                if (!savedRoom || savedRoom.trim().length < 4) {
+                    try {
+                        const userPrefRef = doc(db, 'artifacts', appId, 'public', 'data', 'couplefin_user_rooms', currentUser.uid);
+                        const prefSnap = await getDoc(userPrefRef);
+                        if (prefSnap.exists() && prefSnap.data().roomCode) {
+                            savedRoom = String(prefSnap.data().roomCode).trim().toUpperCase();
+                        }
+                    } catch (e) {}
+                }
+
+                // 4) เช็กจาก URL param (?room=...) เฉพาะตอนที่ยังไม่มีห้องบันทึกไว้ในเครื่อง (ป้องกัน PWA iPhone ดึงห้องเก่าจากตอน Add to Home Screen)
+                const paramRoom = new URLSearchParams(window.location.search).get(ROOM_PARAM_KEY);
+                const initialRoom = (savedRoom && savedRoom.trim().length >= 4)
+                    ? savedRoom.trim().toUpperCase()
+                    : (paramRoom && paramRoom.trim().length >= 4)
+                        ? paramRoom.trim().toUpperCase()
                         : generateRoomCode();
                 connectToRoom(initialRoom, false);
             } catch (err) {
@@ -1960,9 +1999,7 @@
             if (!cleanCode) return;
             if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
             currentRoomCode = cleanCode;
-            try {
-                localStorage.setItem(SAVED_ROOM_STORAGE_KEY, cleanCode);
-            } catch (e) {}
+            persistRoomEverywhere(cleanCode);
             try {
                 const newUrl = new URL(window.location.href);
                 newUrl.searchParams.set(ROOM_PARAM_KEY, cleanCode);
